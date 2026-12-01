@@ -1660,10 +1660,9 @@ def server(input, output, session):
                              theme="bg-gradient-blue-purple"),
                 ui.value_box(f"The same, if owners never report (day {last:g})",
                              _pct(weak["P_free"], thr) if weak is not None else "not computed",
-                             ui.p("Inspection rounds alone. The gap to the box on the left is how much "
-                                  "of the result rests on owner reporting."
+                             ui.p("Inspection rounds only."
                                   if weak is not None else
-                                  "Computed for runs of up to 400 days, to keep long runs quick.",
+                                  "Runs up to 400 days only.",
                                   style="font-size:0.8rem; margin:0;"),
                              theme="bg-gradient-blue-purple"),
                 (ui.value_box(f"{_pct(thr)} reference line held to the end of the run",
