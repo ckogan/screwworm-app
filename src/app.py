@@ -1084,7 +1084,7 @@ if PLAIN:
             ),
             _streams_panel(),
         ),
-        title=f"Zone freedom from New World screwworm: {COUNTY['name']} (worked example)",
+        title=f"New World Screwworm Freedom Dash: {COUNTY['name']} (worked example)",
         fillable=False,
     )
 else:
@@ -1131,7 +1131,7 @@ else:
             _check_panel(),
             _streams_panel(),
         ),
-        title="Zone freedom from New World screwworm: review app (what-if, placeholder priors)",
+        title="New World Screwworm Freedom Dash: reviewer view (what-if, placeholder priors)",
         fillable=False,
     )
 
