@@ -552,6 +552,15 @@ rate, on average 21 days after the detection, or after its own infestation if th
 </ul>
 <p class="small">The detailed formulas, with every symbol defined: <a href="#equations" data-open="equations">the model's equations</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="detection-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Help under the owner inputs</h4>
+<p>On large ranches an owner may see the animals closely about once a week. Little data: an assumed value.</p>
+<h4>Readout under the reporting rate (app defaults)</h4>
+<p>Average delay about 7 days from a visible wound to a report: 3.5 days until the owner&#x27;s next close look, then 3 days to report.</p>
+<h4>Readout under the inspection schedule (app defaults)</h4>
+<p>= 12 inspection rounds</p>
+</details>
 </div>
 </article>
 <article class="card " id="farm" data-title="One farm: spread inside a farm" tabindex="-1" aria-labelledby="farm-h">
@@ -635,6 +644,11 @@ zone.</li>
 is spread from animal to animal on the farm. An infested farm leaves the count when its infestation runs its course, whether or not it is found. After a confirmed detection, every farm still counted is also released at a steady rate, on average 21 days after the detection. Neither picture draws these two exits.</p>
 <p class="small">The detailed formulas, with every symbol defined: <a href="#equations" data-open="equations">the model's equations</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="farm-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Text above the farm plot</h4>
+<p>How an infested premises looks, and how likely it is to be found, as the infestation ages.</p>
+</details>
 </div>
 </article>
 <article class="card " id="zone" data-title="The zone: introductions, spread between farms and release" tabindex="-1" aria-labelledby="zone-h">
@@ -769,6 +783,11 @@ outcomes, so lockdown lowers them; projected from the start, with placeholder co
 <p class="small">An infested farm leaves the count when its infestation runs its course, whether or not it is found. After a confirmed detection, every farm still counted is also released at a steady rate, on average 21 days after the detection. The picture does not draw these two exits.</p>
 <p class="small">The detailed formulas, with every symbol defined: <a href="#equations" data-open="equations">the model's equations</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="zone-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Warning under the zone doubling time, shown below 3 days</h4>
+<p>Approximate here. Below 3 days this build of the model reads the chance of freedom too high after the first rounds, by 0.002 to 0.02. The simulator build of the model is the reference in this range.</p>
+</details>
 </div>
 </article>
 <article class="card " id="scenario" data-title="The county scenario: fixed inputs and results" tabindex="-1" aria-labelledby="scenario-h">
@@ -889,6 +908,31 @@ results for this version on their cards.</p>
 <p class="small">Rain, wind events and terrain are not in the model: see
 <a href="#limits" data-open="limits">what the model leaves out</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="scenario-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Headline above the freedom plot (county scenario, 12 months, app defaults)</h4>
+<p>Chance the zone is free at the last inspection round (day 360, May): 85%. Over the run it moves between 85% (Jul) and 94% (Jan). The rise in the cold months comes from the assumption that fewer flies arrive then, not from stronger evidence, and it falls back when the weather warms. Read the warm-season value. It does not stay at or above the 95% reference line (for illustration) to the end of the run.</p>
+<h4>Note under the freedom plot</h4>
+<p>The dashed line is the baseline: the chance the zone is free if nobody were looking, with no inspection rounds and no owner reports. It is a comparison line, not a forecast of what doing nothing would achieve. The gap between the two lines is what the surveillance evidence adds: inspection rounds that found nothing and no confirmed owner report.</p>
+<p>Why it falls and then rises: the model assumes one farm&#x27;s infestation runs its course if nobody finds it, after about 166 days (about five and a half months) at the default settings. This is an assumption about one farm&#x27;s current infestation, with little data behind it, and it does not mean the outbreak ends. New infestations can still arrive. The infestations assumed left behind at day 0 end mostly between days 135 and 166. On the county scenario the cold months do most of the later rise, and the fall at the end comes with the return of warm months.</p>
+<p>How firm it is: the baseline leans on that assumption, which has little data behind it. Over the range for the length of an unfound infestation (97 to 271 days) the baseline at the last day runs from 9% to 47% on the six-month scenario (25% at the defaults) and from 12% to 44% on the county scenario (32% at the defaults).</p>
+<h4>Table under the freedom plot (app defaults)</h4>
+<p>Official declaration rules count three or four 21-day fly life cycles after the last detection. Older practice used six and twelve months. The model&#x27;s value on each date:</p>
+<div class="scroll"><table><thead><tr><th>Rule date</th><th>Days after the last detection</th><th>Chance the zone is free, given no detection so far</th></tr>
+</thead>
+<tbody>
+<tr><td>3 cycles</td><td>day 63</td><td>85%</td></tr>
+<tr><td>4 cycles</td><td>day 84</td><td>84%</td></tr>
+<tr><td>6 months</td><td>day 180</td><td>92%</td></tr>
+<tr><td>12 months</td><td>day 360</td><td>85%</td></tr>
+</tbody>
+</table>
+</div>
+<h4>Captions of the number tiles</h4>
+<p>The same, if owners never report: Inspection rounds only. (On runs over 400 days: Runs up to 400 days only.)</p>
+<p>Planning: Projections made at the start, before any inspection results. They are not part of the freedom estimate above.</p>
+<p>Chance of no detection by the last round (before any results): Worked out before any inspection results are in: the chance that neither the inspections nor owner reports confirm an infested premises by the last round. It includes cases where the zone is infested and nothing was found.</p>
+</details>
 </div>
 </article>
 <article class="card " id="limits" data-title="What the model leaves out" tabindex="-1" aria-labelledby="limits-h">
@@ -1950,6 +1994,23 @@ still applies on top (<a href="#zone" data-open="zone">the zone</a>).</p>
 </details>
 <p class="small">The detailed formulas, with every symbol defined: <a href="#equations" data-open="equations">the model's equations</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="intro-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Tab &quot;Introductions by month&quot;: text above and under the plot (app defaults)</h4>
+<p>Where new infested premises come from in each month of the run, as the introduction module works it out from the season, sterile-fly coverage, nearby detections and mitigations.</p>
+<p>Lowest month: Jan, 57% of the reference rate (fly activity 19%). Highest: Jun, 142%. Fly activity comes from monthly temperatures for Zavala County, Texas. Rain, wind and terrain are not modelled.</p>
+<h4>Help under the introduction rate</h4>
+<p>An introduction is a newly infected premises. This is the rate under the reference conditions: a warm month, 0.3 of the sterile-fly release target met, nearby detections as in summer 2026.</p>
+<p>About 130 days between introductions.</p>
+<h4>Introduction source shares</h4>
+<p>Wildlife: the remaining 15%. Assumed shares; little data.</p>
+<h4>Mitigations</h4>
+<p>Treatment lowers introductions and spread between premises. Movement checks act on moved animals.</p>
+<h4>Former input label of the sterile-fly effect</h4>
+<p>Strength of sterile-fly effect (fertile share = 1 / (1 + k x share))</p>
+<h4>Former link text</h4>
+<p>See the picture of how introductions are built</p>
+</details>
 </div>
 </article>
 <article class="card " id="season" data-title="Season: fly activity by month" tabindex="-1" aria-labelledby="season-h">
@@ -2120,6 +2181,11 @@ pupae.</li>
 <a href="#p-start_month" data-open="p-start_month">month of the last detection</a>. The formula with every symbol is in
 <a href="#equations" data-open="equations">the model's equations</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="season-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Help under the season inputs</h4>
+<p>Monthly temperatures: Crystal City (USC00412160), 1991 to 2020 normals.</p>
+</details>
 </div>
 </article>
 <article class="card " id="county" data-title="The county: Zavala County, Texas" tabindex="-1" aria-labelledby="county-h">
@@ -2194,13 +2260,44 @@ of the 7 conditions are covered, 4 are partly covered and
 </tbody>
 </table>
 </div>
-<p>The app lists, beside the probability, the conditions that are to be confirmed by hand.</p>
+<p>The app's reviewer layout lists, beside the probability, the conditions that are to be
+confirmed by hand; the text it showed in the plain view is in the fold at the end of this card.</p>
 <p class="small">The pressure from nearby areas is set by hand through
 <a href="#p-nearby_pressure" data-open="p-nearby_pressure">detections in nearby counties</a>
 (<a href="#intro" data-open="intro">the introductions card</a>). Season is on <a href="#season" data-open="season">the season card</a>. What the model leaves out is
 listed in <a href="#limits" data-open="limits">what the model leaves out</a>, with the criterion the Animal and Plant
 Health Inspection Service (APHIS) uses to declare freedom.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="conditions-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Note above the freedom plot</h4>
+<p>What &quot;free&quot; means here: no infested premises in the zone. It does not mean there are no flies in the environment. A positive wild fly capture counts as a detection; sterile flies are dyed and do not count. Empty traps are given no credit.</p>
+<h4>Note under the number tiles</h4>
+<p>Conditions this model does not cover, to confirm by hand: enough roadside checkpoints; adequate outreach to producers and veterinarians; no pending or unresolved laboratory samples; wildlife surveillance clean during the window.</p>
+<h4>Tab &quot;What would have to be true&quot; (app defaults; now in the reviewer layout)</h4>
+<p>The chance of freedom shown for this run (85% at day 360) holds only if all of the following are true.</p>
+<p>The surveillance happened as entered</p>
+<p>12 inspection rounds over 360 days, each visiting 20% of premises and 30 animals on each.</p>
+<p>Owners look their animals over closely at least every 7 days and report a wound within about 3 days. Most of the result rests on this.</p>
+<p>No confirmed detection of any kind in the zone over the whole period: no inspection finding, no owner report, and no positive wild fly capture.</p>
+<p>The pressure from outside is as entered</p>
+<p>About one new infested premises every 130 days in a warm month, under the reference conditions.</p>
+<p>Sterile-fly release meets 30% of its target.</p>
+<p>Detections in nearby counties are at 1.5 times their summer 2026 level (set by hand).</p>
+<p>The run covers 5 warm months (fly activity at 90% or more). A clean cold month counts for little.</p>
+<p>Conditions the model does not cover are confirmed by hand</p>
+<p>Enough roadside checkpoints.</p>
+<p>Adequate outreach to producers and veterinarians.</p>
+<p>No pending or unresolved laboratory samples.</p>
+<p>Wildlife surveillance clean during the window.</p>
+<p>The neighbouring zones, and zones to the south, are clear for the same window.</p>
+<p>Data that would tighten the answer most</p>
+<p>How often owners of large ranches see their animals closely, and how quickly they report.</p>
+<p>The share of past detections found by inspection and by owner report.</p>
+<p>Sterile-fly release numbers against the target.</p>
+<p>The share of infestations in wildlife.</p>
+<p>One county is a worked example. A statement about the whole state needs many counties and the spread between them.</p>
+</details>
 </div>
 </article>
 <article class="card " id="changed" data-title="What changed" tabindex="-1" aria-labelledby="changed-h">
@@ -2208,8 +2305,23 @@ Health Inspection Service (APHIS) uses to declare freedom.</p>
 <button class="x" type="button" data-close="changed" aria-label="Close What changed">&times;</button></header>
 <div class="body">
 <p>The changes in this version of the model, the app and this page, newest first:
+<a href="#changed-style" data-open="changed-style">1 December 2026</a>,
 <a href="#overnight" data-open="overnight">18 November 2026</a> and
 <a href="#changed-first" data-open="changed-first">17 November 2026</a>.</p>
+<h3 id="changed-style">1 December 2026: the app trimmed to its style guide</h3>
+<p>The app's plain view now shows results as pictures and number tiles only, with four tabs
+(zone freedom, introductions, inside one farm, nearby counties), short input labels with hover help,
+and "farm" for "premises". No model, default or number changed. Text that interpreted results or
+described model checks moved to this page, each piece into a fold at the end of the matching card:
+<a href="#scenario" data-open="scenario">the county scenario</a> (headline, plot note, rule-date table, tile captions),
+<a href="#conditions" data-open="conditions">zone-release conditions</a> (what "free" means, conditions to confirm by hand,
+the "What would have to be true" tab), <a href="#check2026" data-open="check2026">the check against 2026</a> (the caution
+and the check tab), <a href="#intro" data-open="intro">introductions</a>, <a href="#season" data-open="season">season</a>,
+<a href="#weather" data-open="weather">weather</a>, <a href="#detection" data-open="detection">detection</a>, <a href="#farm" data-open="farm">one farm</a>,
+<a href="#pressure" data-open="pressure">nearby pressure</a>, <a href="#renewal" data-open="renewal">renewed detections</a>,
+<a href="#zone" data-open="zone">the zone</a>, <a href="#linked" data-open="linked">linked counties</a> and
+<a href="#streams" data-open="streams">traps and wildlife</a>. The check, the conditions, the traps-and-wildlife
+illustration and the full neighbouring-counties tab remain in the app's reviewer layout.</p>
 <h3 id="overnight">18 November 2026: results added to this page</h3>
 <p>Each row gives the
 result in one or two sentences, the public data behind it with its pull date, and the card that
@@ -2598,6 +2710,51 @@ from the analytic (closed-form) build.</p>
 seven counties run forward: <a href="#linked" data-open="linked">neighbouring counties as linked zones</a>. The official
 rule dates for the county are on <a href="#scenario" data-open="scenario">the county scenario</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="check2026-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Caution under the headline</h4>
+<p>Caution: the introduction side of this model has not been validated against outcomes. In a first check against 2026 it expected about 3.6 times as many new detections as occurred over the season (90 Texas counties expected with a first detection, 25 seen), and too few in counties that already had a case (about 4 expected in autumn, 8 seen). See the &quot;Check against 2026&quot; tab.</p>
+<h4>Help under &quot;Counties at risk behind this rate&quot;</h4>
+<p>The check against 2026 suggests the reference introduction rate (one per 130 days) is about three times too high, because it was set assuming too few counties at risk. The choice is open. The second option multiplies the rate entered above by 0.327. At the default rate that is about one introduction per 400 days (397).</p>
+<h4>Tab &quot;Check against 2026&quot; (app defaults; now in the reviewer layout)</h4>
+<p>Over the season the model expected about 3.6 times as many new detections as occurred. In autumn it expected 1.9 times as many overall, and too few in counties that already had a case.</p>
+<p>Whole period, on equal terms. 1 June to 16 November 2026, every county starting clean on 1 June. The first confirmed detection in the period is counted. Over 254 Texas counties the model expected 89.8 counties with a detection. 25 had one. That is a factor of 3.6. June to August: 68.8 expected, 16 seen. September to mid November: 21.0 expected, 9 seen. One base rate for every county scores better than the model here (Brier score 0.089 against 0.145 for the model; lower is better).</p>
+<p>Autumn window. 1 September to 16 November 2026, given what was known on 31 August. The model expected 31.9 counties with a new confirmed detection. 17 had one. That is a factor of 1.9. In the 238 counties with no case to 31 August it expected 27.7 and 9 came: too many. In the 16 counties with a first-wave case it expected 4.2 and 8 came: too few. On this window the model scores slightly better than one base rate for every county (Brier score 0.057 against 0.062; lower is better). Its ordering of counties is fair: in about 84 percent of pairs of one county with a detection and one without, the county with the detection had the higher chance. A base rate that knows only the county&#x27;s state on 31 August scores 0.048, which is better than the model; its rates are taken from the same outcomes, which favours it.</p>
+<p>Zavala County and its neighbours, on the autumn window.</p>
+<div class="scroll"><table><thead><tr><th>County</th><th>State on 31 August</th><th>Model: chance of a new detection in autumn</th><th>New detection in autumn</th></tr>
+</thead>
+<tbody>
+<tr><td>Dimmit</td><td>no case to 31 Aug</td><td>14%</td><td>none</td></tr>
+<tr><td>Frio</td><td>no case to 31 Aug</td><td>14%</td><td>none</td></tr>
+<tr><td>Kinney</td><td>no case to 31 Aug</td><td>19%</td><td>none</td></tr>
+<tr><td>Maverick</td><td>no case to 31 Aug</td><td>16%</td><td>none</td></tr>
+<tr><td>Medina</td><td>first-wave case</td><td>16%</td><td>none</td></tr>
+<tr><td>Uvalde</td><td>first-wave case</td><td>18%</td><td>none</td></tr>
+<tr><td>Zavala</td><td>first-wave case</td><td>18%</td><td>none</td></tr>
+</tbody>
+</table>
+</div>
+<p>The model&#x27;s chances for these 7 counties add up to 1.15 expected. None of them had a new detection. By the model&#x27;s own numbers that happens with chance 0.29, so these counties say nothing either way.</p>
+<p>Correction, 18 November 2026: the first version of this check compared unequal windows (its expected count included June to August risk for counties selected for having no case in those months) and overstated the over-prediction; it gave 93.8 expected against 17 seen. It was corrected after an independent re-run.</p>
+<p>What the check points to. The reference introduction rate (one per 130 days) looks about three times too high: the adjacency file gives 36 to 44 counties at risk in summer 2026, not the 12 to 20 assumed when the rate was set. The model also has no term for a county&#x27;s own history, so it expects too few new detections where there was an earlier case. The check does not show the leftovers assumed at the last detection to be too high.</p>
+<p>Precomputed on 18 November 2026 for the default settings, with the analytic build of the model. One season, 17 events in autumn and 25 in all, in counties that are not independent: a check, not a calibration. The introduction-rate option on the left applies the lower rate, about one introduction per 400 days (397).</p>
+<p>Calibration, tested on later months</p>
+<p>A calibration fitted on June to August and tested on September to mid November does not beat the base rates. It ties one base rate for every county and is worse than a base rate that knows only whether the county adjoins a county with cases.</p>
+<p>Test window from 30 August 2026 to 16 November 2026: 750 county-periods of up to 30 days in Texas. Expected and seen count county-periods with a new confirmed detection. A lower Brier score is better.</p>
+<div class="scroll"><table><thead><tr><th>Predictor</th><th>Expected</th><th>Seen</th><th>Brier score</th></tr>
+</thead>
+<tbody>
+<tr><td>Model as built, nothing fitted</td><td>33.7</td><td>17</td><td>0.02360</td></tr>
+<tr><td>Model fitted on June to August</td><td>8.3</td><td>17</td><td>0.02212</td></tr>
+<tr><td>One base rate for every county</td><td>15.5</td><td>17</td><td>0.02225</td></tr>
+<tr><td>Base rate by whether the county adjoins a county with cases</td><td>14.0</td><td>17</td><td>0.02125</td></tr>
+</tbody>
+</table>
+</div>
+<p>Fitted introduction interval: about 437 days between introductions (283 to 732). This value and its range were fitted after seeing the 2026 data. The app does not use them.</p>
+<p>Timing runs the wrong way. Over the test periods the fitted model expected 4.7, then 2.5, then 1.1 county-periods with a detection. The counts seen were 2, then 6, then 9.</p>
+<p>Counties with an earlier case are under-predicted. 8 of 41 such county-periods had a renewed detection (20%). The fitted model expected 1.1. Where there had been no case the share was 1.3%. The model has no term for this. The what-if input under Introductions adds one.</p>
+</details>
 </div>
 </article>
 <article class="card " id="timing" data-title="Autumn 2026: detections rose while the season curve fell" tabindex="-1" aria-labelledby="timing-h">
@@ -2799,6 +2956,11 @@ county's own history.</p>
 (<a href="#overnight" data-open="overnight">what changed, 18 November 2026</a>). Why confirmed detections rose in the autumn is
 examined on <a href="#timing" data-open="timing">the autumn 2026 timing card</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="renewal-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Help under the what-if input (app defaults)</h4>
+<p>Off at 0. In 2026, Texas counties with an earlier case had a renewed detection in 8 of 41 county-periods of 30 days. The model expected about 1 of those, even after its introduction rate was fitted to the summer data. The cause is not known: persistence the model does not capture, undetected infestations, wildlife, or re-introduction. The value is added as a constant rate of new infested premises. Season, sterile flies, nearby detections and mitigations do not change it. Owners and rounds must still find a renewed infestation, so the chance of a renewed detection the model gives is lower than the value set here in the first month or two, then about equal. The value cannot be tested until new months of data arrive.</p>
+</details>
 </div>
 </article>
 <article class="card " id="linked" data-title="Neighbouring counties as linked zones" tabindex="-1" aria-labelledby="linked-h">
@@ -2981,6 +3143,26 @@ computed from the analytic build only, and no joint simulation of the seven coun
 points), detections in Mexico, animal movement records, and any dependence between counties beyond
 the mean link. Sources and pull dates: <a href="#overnight" data-open="overnight">what changed, 18 November 2026</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="linked-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Tab &quot;Neighbouring counties&quot;: text and table (app defaults; the plot stays in the app with the county and the all-counties band)</h4>
+<p>Precomputed on 18 November 2026 for the default settings, with the analytic build of the model. The simulator build agrees on the seven county runs, given their schedules. The link between counties was computed from the analytic build only. Nothing here changes with the settings on the left. Zavala County and the 6 counties that adjoin it, each run for 360 days from 17 November 2026 with monthly rounds. A county&#x27;s nearby pressure is the index from detections outside the group plus a link to the model&#x27;s own result for the other counties. This run starts later than the scenario on the first tab, so its Zavala row is a different run.</p>
+<div class="scroll"><table><thead><tr><th>County</th><th>Premises</th><th>Last detection</th><th>Start</th><th>Index from detections</th><th>Link from the group (lowest to highest month)</th><th>Chance free at the last round (Nov 2027)</th><th>Lowest chance free (month)</th></tr>
+</thead>
+<tbody>
+<tr><td>Zavala</td><td>114</td><td>11 June 2026</td><td>leftovers</td><td>1.69</td><td>0.06 to 0.18</td><td>85%</td><td>82% (Sep 2027)</td></tr>
+<tr><td>Dimmit</td><td>159</td><td>none</td><td>clean</td><td>1.58</td><td>0.05 to 0.17</td><td>87%</td><td>83% (Sep 2027)</td></tr>
+<tr><td>Frio</td><td>387</td><td>none</td><td>clean</td><td>1.75</td><td>0.05 to 0.19</td><td>86%</td><td>82% (Sep 2027)</td></tr>
+<tr><td>Kinney</td><td>75</td><td>none</td><td>clean</td><td>1.78</td><td>0.07 to 0.21</td><td>87%</td><td>81% (Sep 2027)</td></tr>
+<tr><td>Maverick</td><td>99</td><td>none</td><td>clean</td><td>1.60</td><td>0.05 to 0.17</td><td>88%</td><td>83% (Sep 2027)</td></tr>
+<tr><td>Medina</td><td>1,312</td><td>24 June 2026</td><td>leftovers</td><td>1.62</td><td>0.07 to 0.19</td><td>87%</td><td>82% (Sep 2027)</td></tr>
+<tr><td>Uvalde</td><td>250</td><td>29 June 2026</td><td>leftovers</td><td>1.70</td><td>0.08 to 0.22</td><td>88%</td><td>81% (Sep 2027)</td></tr>
+<tr><td>All 7 counties free</td><td></td><td></td><td></td><td></td><td></td><td>38% to 85%</td><td>25% to 81% (Sep 2027)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Reading the group row. The lower end is the product of the county values, which would hold if the counties were independent. They share weather and outside pressure, so the true value is higher. It cannot be above the lowest county, which is the upper end. Each county value assumes no detection in that county so far. The results of inspections in the neighbours are not used. After the data date the outside pressure is held at its last value, which is a scenario and not a forecast. The link between counties rests on assumptions with little data.</p>
+</details>
 </div>
 </article>
 <article class="card " id="pressure" data-title="Nearby pressure, computed from detections" tabindex="-1" aria-labelledby="pressure-h">
@@ -3225,6 +3407,15 @@ county's own cases do not enter its index, removing every case after a date leav
 that date unchanged, and the index averages 1 over the reference county-days. Sources and pull
 dates: <a href="#overnight" data-open="overnight">what changed, 18 November 2026</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="pressure-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Help under nearby detections</h4>
+<p>Counties to the south count most. 0 = no active zones nearby.</p>
+<h4>Readout under nearby detections (app defaults)</h4>
+<p>Using the hand-set value, 1.5. The index from official detections would give 1.69.</p>
+<h4>Help under the index dials</h4>
+<p>Both rest on thin data. The distance scale follows the speed of the historical seasonal front, which is not a measured dispersal distance. The size of the southern weight is assumed.</p>
+</details>
 </div>
 </article>
 <article class="card " id="weather" data-title="This year&#x27;s weather" tabindex="-1" aria-labelledby="weather-h">
@@ -3366,6 +3557,11 @@ reproduces the recorded county results at every round. How the season enters:
 <a href="#season" data-open="season">the season card</a>. Sources and pull dates:
 <a href="#overnight" data-open="overnight">what changed, 18 November 2026</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="weather-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Help under &quot;Monthly temperatures&quot;</h4>
+<p>The in-county station stopped reporting in 2008. The 2026 values come from a station 21.5 km away, adjusted. June to November 2026 are observed. November is a part month. The other months keep the normals.</p>
+</details>
 </div>
 </article>
 <article class="card " id="streams" data-title="Proposed: fly traps and wildlife findings as evidence" tabindex="-1" aria-labelledby="streams-h">
@@ -3424,6 +3620,64 @@ the rates with season.</p>
 <a href="#scenario" data-open="scenario">the county scenario</a>. What the model leaves out:
 <a href="#limits" data-open="limits">what the model leaves out</a>.</p>
 <p class="draftfoot"><span class="chip draft">DRAFT</span> Draft model output under assumed rates; not evidence of freedom or absence.</p>
+<details class="more" id="streams-moved"><summary>Notes moved from the app (1 December 2026)</summary>
+<p class="small">This text was on the app screen and moved here when the app was trimmed to its style guide. Numbers are at the app defaults.</p>
+<h4>Tab &quot;Traps and wildlife (illustration)&quot;: its text (now in the reviewer layout)</h4>
+<p>Illustration of a proposed design. Not part of the model. Nothing on this tab changes the result on the other tabs.</p>
+<p>The model does not yet use fly traps or wildlife findings as evidence. A positive wild fly capture counts as a detection; sterile flies are dyed and do not count. This tab shows how much empty traps and clean wildlife checks could count under a proposed design that is not built. Both are switched off to start with, so empty traps and clean wildlife checks earn nothing until you switch them on.</p>
+<p>Used by the second plot and by the credit rows of the table only. The sliders start at the proposed values and span the proposed ranges.</p>
+<p>Chance that one infested premises would have been found</p>
+<p>Empty results earn nothing before the delay, a little after it, and never more than the coverage. The dashed lines are the coverage ceilings.</p>
+<p>Simplest case: chance the zone is free, given every check so far was negative</p>
+<p>The simplest case only: the hidden premises are present from day 0, with no owner reporting, no inspection rounds, no new introductions and no premises recovering. This is how much empty traps and clean wildlife checks alone could move the answer under the proposed design. In the full model owners and inspection rounds already find most infestations, so the added credit would be smaller. That combination is not built.</p>
+<p>The numbers, and the spread across the proposed ranges</p>
+<div class="scroll"><table><thead><tr><th>Your settings</th><th>Proposed starting values</th><th>Low end of the proposed ranges</th><th>High end of the proposed ranges</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</div>
+<div class="scroll"><table><thead><tr><th>Chance one infested premises is found by day 30</th><th>0.00</th><th>0.10</th><th>0.00</th><th>0.94</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</div>
+<div class="scroll"><table><thead><tr><th>Chance one infested premises is found by day 90</th><th>0.00</th><th>0.30</th><th>0.01</th><th>1.00</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</div>
+<div class="scroll"><table><thead><tr><th>Chance one infested premises is found by day 180</th><th>0.00</th><th>0.46</th><th>0.03</th><th>1.00</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</div>
+<div class="scroll"><table><thead><tr><th>Credit at day 90: rise in the chance the zone is free, simplest case</th><th>+0.000</th><th>+0.129</th><th>+0.004</th><th>+0.631</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</div>
+<div class="scroll"><table><thead><tr><th>Credit at day 180: rise in the chance the zone is free, simplest case</th><th>+0.000</th><th>+0.214</th><th>+0.010</th><th>+0.632</th></tr>
+</thead>
+<tbody>
+
+</tbody>
+</table>
+</div>
+<p>Both are switched off, so your settings earn nothing. The other three columns show traps and wildlife both in use. The low end takes the lowest coverage, the lowest rate and the longest delay. The high end takes the highest coverage, the highest rate and the shortest delay. With 1 expected hidden infested premises at day 0 and no traps or wildlife checks, the chance the zone is free in the simplest case is 0.368. The spread is wide because the starting values are mostly guesses. Proposed design, not built.</p>
+<p>Thin data, and what the proposed design leaves out</p>
+<p>No measured trap sensitivity for this species against a wild population at low density is on file, and no rate at which wildlife or dog cases reveal an infested premises. Five of the six starting values are guesses.</p>
+<p>The proposed design leaves out a trap catching a fly that flew in when no premises is infested, and wildlife as hosts with their own spread.</p>
+</details>
 </div>
 </article>
 <article class="card param" id="p-mean_intro_interval" data-title="Introduction interval" tabindex="-1" aria-labelledby="p-mean_intro_interval-h">

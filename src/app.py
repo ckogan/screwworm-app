@@ -529,6 +529,13 @@ def _intro_ref_inputs():
            f"{_ref_days_text()}" if INTRO_REF_DAYS else "Adjacency count (data file missing)")
     mult = (f" by {INTRO_REF_FACTOR:.3g}. At the default rate that is about one introduction per "
             f"{_ref_days_text()}." if INTRO_REF_DAYS else ".")
+    if PLAIN:     # app style guide 2026-12-01: short labels, hover help, no help text
+        return [ui.input_radio_buttons(
+            "intro_ref", _lab("intro_ref", "Counties at risk behind rate"),
+            {"record": "Current value (1 per 130 days)",
+             "adjacency": (f"Adjacency count (1 per {round(INTRO_REF_DAYS, -1):.0f} days)"
+                           if INTRO_REF_DAYS else "Adjacency count (file missing)")},
+            selected=OPTION_DEFAULTS["intro_ref"])]
     return [
         ui.input_radio_buttons(
             "intro_ref", "Counties at risk behind this rate",
@@ -547,6 +554,31 @@ def _nearby_source_inputs(*hand):
     the readout, and the index's two dials in a fold."""
     lo_k, hi_k = nearby_index.RANGES["kernel_km"]
     lo_s, hi_s = nearby_index.RANGES["south_weight"]
+    if PLAIN:     # app style guide 2026-12-01: short labels, hover help, no help text or readout
+        return [
+            ui.input_radio_buttons(
+                "nearby_source", _lab("nearby_source", "Nearby detections: source"),
+                {"hand": "Set by hand", "index": "Official detections index"},
+                selected=OPTION_DEFAULTS["nearby_source"]),
+            *hand,
+            ui.accordion(
+                ui.accordion_panel(
+                    "Index and what-if",
+                    _sub("Nearby-pressure index"),
+                    ui.input_slider("kernel_km", _lab("kernel_km", "Distance scale (km)"), lo_k, hi_k,
+                                    OPTION_DEFAULTS["kernel_km"], step=10),
+                    ui.input_slider("south_weight", _lab("south_weight", "Weight on southern counties (ratio)"),
+                                    lo_s, hi_s, OPTION_DEFAULTS["south_weight"], step=0.5),
+                    _sub("Renewed infestations (what-if)"),
+                    ui.input_slider("renewed_chance",
+                                    _lab("renewed_chance", "Renewed infestation chance (per 30 days)"),
+                                    RENEWED_RANGE[0], RENEWED_RANGE[1],
+                                    OPTION_DEFAULTS["renewed_chance"], step=RENEWED_RANGE[2]),
+                    value="index_dials_panel",
+                ),
+                id="index_dials", open=False,
+            ),
+        ]
     return [
         ui.input_radio_buttons(
             "nearby_source", "Detections in nearby counties: source",
@@ -580,6 +612,11 @@ def _nearby_source_inputs(*hand):
 
 def _weather_inputs():
     """The weather option (both layouts)."""
+    if PLAIN:     # app style guide 2026-12-01: hover help, no help text
+        return [ui.input_radio_buttons(
+            "weather_source", _lab("weather_source", "Monthly temperatures"),
+            {"normals": "30-year normals", "observed": "Observed this year"},
+            selected=OPTION_DEFAULTS["weather_source"])]
     return [
         ui.input_radio_buttons(
             "weather_source", "Monthly temperatures",
@@ -717,17 +754,120 @@ RANGES = dict(
 )
 
 
+# Hover help for the plain layout (app style guide, 2026-12-01, app_design.md "Presentation modes"):
+# each input's definition and unit only, 40 words at most. Shown on hover or focus of the label;
+# the reviewer layout keeps its own labels and hints.
+HELP = dict(
+    scenario="A set of starting values for every input. The county scenarios use Zavala County with "
+             "seasonal rates; the generic zone scenarios use constant rates. Unit: none (a choice).",
+    intro_rate="Rate at which newly infested farms appear in the zone in a warm month, under the "
+               "reference sterile-fly coverage and nearby detections. Unit: farms per day.",
+    intro_ref="Which count of counties at risk the reference introduction rate rests on: the current "
+              "value, or the count from the county adjacency file. Unit: none (a choice).",
+    release_coverage="Share of the sterile-fly release target being met in the zone. Unit: share "
+                     "(1 = target met).",
+    nearby_source="Where the nearby-detections level comes from: set by hand below, or an index "
+                  "computed from official detections in other counties. Unit: none (a choice).",
+    nearby_pressure="Detections in nearby counties, relative to the reference level of summer 2026; "
+                    "counties to the south count most. Unit: ratio (1 = the reference level, 0 = none nearby).",
+    kernel_km="Distance over which a detection in another county counts toward the index. "
+              "Unit: kilometres.",
+    south_weight="Extra weight on detections in counties to the south in the index. "
+                 "Unit: ratio (1 = no extra weight).",
+    renewed_chance="Chance, per 30 days, of a renewed infestation in the zone, the same in every month. "
+                   "Unit: chance per 30 days (0 = off).",
+    share_fly="Share of introductions in a warm month carried by arriving flies. Unit: share.",
+    share_move="Share of introductions in a warm month carried by moved animals. The rest come from "
+               "wildlife. Unit: share.",
+    wound_factor="How common open wounds on animals are, relative to usual. Unit: ratio (1 = usual).",
+    season_on="When ticked, introduction rates change month by month with fly activity from monthly "
+              "temperatures. Unit: on or off.",
+    start_month="Calendar month in which the run starts (the last detection). Unit: month number "
+                "(1 = January).",
+    temp_shift="Shift added to every month's normal temperature. Unit: degrees Celsius.",
+    weather_source="Which monthly temperatures set fly activity: 30-year normals, or this year's "
+                   "observed values where held. Unit: none (a choice).",
+    treat_share="Share of animals given a preventive treatment. Unit: share.",
+    treat_effect="How much the treatment protects one treated animal. Unit: fraction (0 = none, "
+                 "1 = full).",
+    move_check_effect="Share of infested moved animals stopped by movement checks. Unit: share.",
+    owner_contact_interval="Average days between an owner's close looks at the animals. Unit: days "
+                           "(0 = every day).",
+    rho_r="Rate at which an owner reports a wound once it is noticed. Unit: per day.",
+    rho_a="Chance an owner notices one animal's visible wound. Unit: chance (0 to 1).",
+    period_days="Length of time the inspection schedule covers. Unit: days.",
+    round_interval="Days from one inspection round to the next. Unit: days.",
+    n_farms_per_round="Number of farms visited in each inspection round. Unit: farms.",
+    k0_mean="Expected number of infested farms not yet found when the run starts. Unit: farms.",
+    age0_scale="Average time since those undetected farms became infested, at the start. Unit: days.",
+    recovery_within_on="When ticked, infested animals on a farm recover (by treatment, healing or "
+                       "death). Unit: on or off.",
+    mean_recovery_time_within="Average time until one animal's infestation ends by treatment, healing "
+                              "or death. Unit: days.",
+    Se_animal="Chance an inspection finds an infested animal that is examined. Unit: chance (0 to 1).",
+    n_animals_per_round="Number of animals examined on each visited farm in a round. Unit: animals.",
+    module_on="When ticked, the introduction rate is built from season, pathways, sterile flies, "
+              "nearby detections and mitigations. Unit: on or off.",
+    release_coverage_ref="Share of the sterile-fly release target met when the reference "
+                         "introduction rate was estimated. Unit: share.",
+    release_kappa="How strongly sterile flies cut the fertile share of matings. Unit: none "
+                  "(0 = no effect).",
+    spread_move_share="Share of spread between farms carried by moved animals. Unit: share.",
+    M="Number of farms with animals in the zone. Unit: farms.",
+    clearance_on="When ticked, every infested farm leaves the count after an average clearance "
+                 "time. Unit: on or off.",
+    clearance_mean="Average time for an infested farm to clear. Unit: days.",
+    spread_on="When ticked, infested farms can infest other farms in the zone. Unit: on or off.",
+    doubling_time="Time for the number of infested farms to double through spread between farms. "
+                  "Unit: days.",
+    course_end_on="When ticked, a farm leaves the count once its own infestation has run its "
+                  "course. Unit: on or off.",
+    release_on="When ticked, after a detection farms are released on a set clock. Unit: on or off.",
+    release_mean="Average time from a detection to a farm's release. Unit: days.",
+    beta_lockdown_multiplier="Share of spread between farms that remains under the response after a "
+                             "detection. Unit: fraction (1 = no reduction).",
+    design_prevalence="Share of infested farms the zone is tested against. Unit: fraction of farms "
+                      "(0 = no infested farms at all).",
+    mean_latent_time="Time from an egg being laid to larvae being visible. Unit: days.",
+    doubling_time_within="Time for the number of infested animals on one farm to double. Unit: days.",
+    N_herd="Number of animals on one farm. Unit: animals.",
+    f_clinical_max="Fraction of infested animals whose wound becomes visible. Unit: fraction.",
+    mean_clinical_onset_time="Average time, counted from a farm's infestation, until a wound becomes "
+                             "obvious. Unit: days.",
+    p_latent_seed="Fraction of a farm's animals infested at introduction with larvae not yet "
+                  "visible. Unit: fraction.",
+    p_infectious_seed="Fraction of a farm's animals carrying larvae at introduction. Unit: fraction.",
+    age_window="Number of days shown on the farm chart. Unit: days.",
+    release_threshold="Chance of freedom drawn as a reference line on the plot, for illustration. "
+                      "Unit: chance (0 to 1).",
+    c_lost_freedom="Cost counted when a detection is confirmed in the zone. Unit: US dollars.",
+    c_per_case="Cost counted for each infested farm. Unit: US dollars.",
+    c_per_test="Cost of inspecting one animal. Unit: US dollars.",
+    c_per_round="Fixed cost of one inspection round. Unit: US dollars.",
+)
+
+
+def _lab(input_id: str, label: str):
+    """The label with its hover help in the plain layout; the bare label otherwise."""
+    if not PLAIN or input_id not in HELP:
+        return label
+    return ui.tooltip(
+        ui.tags.span(label, tabindex="0",
+                     style="border-bottom:1px dotted #888; cursor:help;"),
+        HELP[input_id], placement="right")
+
+
 def _sl(input_id: str, label: str):
     lo, hi, step = RANGES[input_id]
-    return ui.input_slider(input_id, label, lo, hi, _BASE[input_id], step=step)
+    return ui.input_slider(input_id, _lab(input_id, label), lo, hi, _BASE[input_id], step=step)
 
 
 def _cb(input_id: str, label: str):
-    return ui.input_checkbox(input_id, label, value=bool(_BASE[input_id]))
+    return ui.input_checkbox(input_id, _lab(input_id, label), value=bool(_BASE[input_id]))
 
 
 def _num(input_id: str, label: str):
-    return ui.input_numeric(input_id, label, _BASE[input_id], min=0)
+    return ui.input_numeric(input_id, _lab(input_id, label), _BASE[input_id], min=0)
 
 
 def _review_sidebar():
@@ -860,14 +1000,14 @@ def _review_sidebar():
 # Plain scenario menu: the five screwworm scenarios only (the numbered model-check presets are
 # reviewer material and stay in the reviewer menu).
 PLAIN_SCENARIOS = {
-    "county_12mo": "Zavala County: 12 months from the last detection (default)",
-    "county_3yr": "Zavala County: 3 years from the last detection",
-    "county_6mo": "Zavala County: 6 months from the last detection",
-    "six_months": "Generic zone, constant rates: 6 months",
-    "zone_last_detection": "Generic zone, constant rates: 3 months",
-    "three_cycles": "Generic zone, constant rates: 3 fly life cycles (72 days)",
-    "twelve_months": "Generic zone, constant rates: 12 months",
-    "early_warning": "Early warning: a still-free county farther north",
+    "county_12mo": "Zavala County, 12 months (default)",
+    "county_3yr": "Zavala County, 3 years",
+    "county_6mo": "Zavala County, 6 months",
+    "six_months": "Generic zone, 6 months",
+    "zone_last_detection": "Generic zone, 3 months",
+    "three_cycles": "Generic zone, 72 days",
+    "twelve_months": "Generic zone, 12 months",
+    "early_warning": "Early warning, a northern county",
 }
 
 
@@ -881,111 +1021,100 @@ def _plain_sidebar():
     Open: introduction interval, owner reporting, inspection schedule, zone clearance, the four
     leading parameters of the joint sensitivity ranking (validation page, 2026-09-22) plus the
     schedule a program sets. Everything else sits under one collapsed "More settings" group.
+    Wording follows the app style guide (2026-12-01, app_design.md "Presentation modes"): short
+    labels with the unit in brackets, hover help on each input, no help text or readouts under
+    inputs (they moved to the drill-down report).
     """
     return ui.sidebar(
-        ui.input_select("scenario", "Scenario", PLAIN_SCENARIOS, selected=DEFAULT_SCENARIO),
+        ui.input_select("scenario", _lab("scenario", "Scenario"), PLAIN_SCENARIOS, selected=DEFAULT_SCENARIO),
         ui.input_action_button("apply_preset", "Load scenario", class_="btn-sm btn-outline-primary"),
         ui.accordion(
             ui.accordion_panel(
                 "Introductions",
-                _sl("intro_rate", "Introductions into the zone in a warm month (per day)"),
-                ui.help_text("An introduction is a newly infected premises. This is the rate under the "
-                             "reference conditions: a warm month, 0.3 of the sterile-fly release target met, "
-                             "nearby detections as in summer 2026."),
-                ui.output_ui("intro_caption"),
+                _sl("intro_rate", "Introductions in a warm month (per day)"),
                 # The picture of the module is on the report page. The browser build runs the app in
                 # a frame one folder below the site, so the report is at ../report/.
                 ui.tags.p(ui.tags.a(
-                    "See the picture of how introductions are built", href="../report/#intro",
+                    "How introductions work", href="../report/#intro",
                     target="_blank", rel="noopener"),
                     style="margin:4px 0 8px"),
                 *_intro_ref_inputs(),
-                _sl("release_coverage", "Share of the sterile-fly release target being met"),
+                _sl("release_coverage", "Sterile-fly release target met (share)"),
                 *_nearby_source_inputs(
-                    _sl("nearby_pressure", "Detections in nearby counties, relative to summer 2026 (1 = the same)"),
-                    ui.help_text("Counties to the south count most. 0 = no active zones nearby.")),
-                _sub("Where introductions come from (shares in a warm month)"),
-                _sl("share_fly", "Flies arriving"),
-                _sl("share_move", "Moved animals"),
-                ui.output_ui("share_caption"),
-                _sl("wound_factor", "Open wounds on animals, relative to usual (1 = usual)"),
+                    _sl("nearby_pressure", "Nearby detections vs reference (ratio)")),
+                _sub("Introduction sources (warm month)"),
+                _sl("share_fly", "Flies arriving (share)"),
+                _sl("share_move", "Moved animals (share)"),
+                _sl("wound_factor", "Open wounds vs usual (ratio)"),
             ),
             ui.accordion_panel(
                 "Season",
                 _cb("season_on", "Rates change with the season"),
-                _sl("start_month", "Month of the last detection (1 = January)"),
+                _sl("start_month", "Last detection month (1 = January)"),
                 _sl("temp_shift", "Warmer or cooler than normal (deg C)"),
-                ui.help_text(f"Monthly temperatures: {COUNTY['station']}."),
                 *_weather_inputs(),
             ),
             ui.accordion_panel(
                 "Mitigations",
-                _sl("treat_share", "Share of animals given preventive treatment"),
-                _sl("treat_effect", "How well treatment protects an animal (0 to 1)"),
-                _sl("move_check_effect", "Share of infested moved animals stopped by movement checks"),
-                ui.help_text("Treatment lowers introductions and spread between premises. Movement "
-                             "checks act on moved animals."),
+                _sl("treat_share", "Animals given preventive treatment (share)"),
+                _sl("treat_effect", "Treatment protection per animal (0 to 1)"),
+                _sl("move_check_effect", "Infested moves stopped by checks (share)"),
             ),
             ui.accordion_panel(
                 "Owner reporting",
-                _sl("owner_contact_interval", "Days between the owner's close looks at the animals"),
-                ui.help_text("On large ranches an owner may see the animals closely about once a week. "
-                             "Little data: an assumed value."),
-                _sl("rho_r", "Reporting rate once a wound is noticed (per day)"),
-                ui.output_ui("delay_caption"),
-                _sl("rho_a", "Chance an owner notices a visible wound"),
+                _sl("owner_contact_interval", "Owner close-look interval (days)"),
+                _sl("rho_r", "Report rate once noticed (per day)"),
+                _sl("rho_a", "Owner notices a visible wound (chance)"),
             ),
             ui.accordion_panel(
                 "Inspection schedule",
                 _sl("period_days", "Period covered (days)"),
-                _sl("round_interval", "Days between rounds"),
-                ui.output_ui("rounds_caption"),
-                _sl("n_farms_per_round", "Premises inspected per round"),
+                _sl("round_interval", "Round interval (days)"),
+                _sl("n_farms_per_round", "Farms inspected per round (farms)"),
             ),
             ui.accordion_panel(
-                "Infestation on a premises",
-                _sl("k0_mean", "Undetected infested premises at the start (expected number)"),
-                _sl("age0_scale", "Average age of those undetected infestations at the start (days)"),
+                "Infestation on a farm",
+                _sl("k0_mean", "Undetected infested farms at start (farms)"),
+                _sl("age0_scale", "Age of those infestations (days)"),
                 _cb("recovery_within_on", "Infested animals recover"),
-                _sl("mean_recovery_time_within", "Average time until an infestation ends (days)"),
+                _sl("mean_recovery_time_within", "Time until an infestation ends (days)"),
             ),
             ui.accordion_panel(
                 "More settings",
                 _sub("Inspection"),
-                _sl("Se_animal", "Chance an inspection finds an infested animal"),
-                _sl("n_animals_per_round", "Animals inspected per premises per round"),
+                _sl("Se_animal", "Inspection finds an infested animal (chance)"),
+                _sl("n_animals_per_round", "Animals inspected per farm (animals)"),
                 _sub("Zone"),
-                _cb("module_on", "Use the introduction module (season, pathways, mitigations)"),
-                _sl("release_coverage_ref", "Sterile-fly share met when the reference rate was estimated"),
-                _sl("release_kappa", "Strength of sterile-fly effect (fertile share = 1 / (1 + k x share))"),
-                _sl("spread_move_share", "Share of spread between premises carried by moved animals"),
-                _sl("M", "Premises in the zone"),
-                _cb("clearance_on", "Infested premises clear after a set time"),
+                _cb("module_on", "Use the introduction module"),
+                _sl("release_coverage_ref", "Release share at reference rate (share)"),
+                _sl("release_kappa", "Sterile-fly effect"),
+                _sl("spread_move_share", "Farm spread by moved animals (share)"),
+                _sl("M", "Farms in the zone (farms)"),
+                _cb("clearance_on", "Infested farms clear after set time"),
                 _sl("clearance_mean", "Average time to clear (days)"),
-                _cb("spread_on", "Spread between premises"),
-                _sl("doubling_time", "Doubling time of spread between premises (days)"),
-                ui.output_ui("doubling_caption"),
-                _cb("course_end_on", "A premises recovers when its infestation runs its course"),
-                _cb("release_on", "Premises are released on a set clock after a detection"),
-                _sl("release_mean", "Average time to release after a detection (days)"),
-                _sl("beta_lockdown_multiplier", "Spread remaining under the response after a detection (fraction)"),
-                _sl("design_prevalence", "Design prevalence (0 = no infested premises at all)"),
-                _sub("Inside one premises"),
+                _cb("spread_on", "Spread between farms"),
+                _sl("doubling_time", "Doubling time between farms (days)"),
+                _cb("course_end_on", "Farm recovers when infestation ends"),
+                _cb("release_on", "Release on a set clock"),
+                _sl("release_mean", "Time to release after detection (days)"),
+                _sl("beta_lockdown_multiplier", "Spread left under the response (fraction)"),
+                _sl("design_prevalence", "Design prevalence (fraction of farms)"),
+                _sub("Inside one farm"),
                 _sl("mean_latent_time", "Egg laid to larvae visible (days)"),
-                _sl("doubling_time_within", "Doubling time of the infestation on a premises (days)"),
-                _sl("N_herd", "Animals on a premises"),
-                _sl("f_clinical_max", "Fraction of infested animals whose wound becomes visible"),
-                _sl("mean_clinical_onset_time", "Days until a wound is obvious"),
-                _sl("p_latent_seed", "Fraction of animals infested at introduction, larvae not yet visible"),
-                _sl("p_infectious_seed", "Fraction of animals carrying larvae at introduction"),
-                _sl("age_window", "Days shown on the premises chart"),
+                _sl("doubling_time_within", "Doubling time on a farm (days)"),
+                _sl("N_herd", "Animals on a farm (animals)"),
+                _sl("f_clinical_max", "Infested animals with visible wound (fraction)"),
+                _sl("mean_clinical_onset_time", "Time until wound is obvious (days)"),
+                _sl("p_latent_seed", "Animals infested, larvae not visible (fraction)"),
+                _sl("p_infectious_seed", "Animals carrying larvae at introduction (fraction)"),
+                _sl("age_window", "Farm chart length (days)"),
                 _sub("Reference line"),
-                _sl("release_threshold", "Reference line (for illustration)"),
+                _sl("release_threshold", "Reference line (chance)"),
                 _sub("Costs (illustrative)"),
                 _num("c_lost_freedom", "Cost of a confirmed detection ($)"),
-                _num("c_per_case", "Cost per infested premises ($)"),
+                _num("c_per_case", "Cost per infested farm ($)"),
                 _num("c_per_test", "Cost per animal inspected ($)"),
-                _num("c_per_round", "Fixed cost per inspection round ($)"),
+                _num("c_per_round", "Fixed cost per round ($)"),
             ),
             open=["Introductions", "Season", "Owner reporting", "Inspection schedule"],
             multiple=True,
@@ -1040,51 +1169,59 @@ _CAPTION_STYLE = ("font-size:0.95rem; color:#0b5394; padding:4px 10px; margin:2p
 PLAIN_NOTE = ("Draft model estimate based on literature-derived parameters; "
               "for discussion, not a determination.")
 FREEDOM_PLOT_TITLE = "Zone freedom over time, with the inspection rounds and the reference line"
+# Plain layout (app style guide 2026-12-01): plot title of 6 words at most.
+PLAIN_FREEDOM_TITLE = "Zone freedom over time"
+# The browser build (Shinylive, sys.platform "emscripten") is wrapped in a page that already carries
+# the draft banner at the top; the guide shows the banner once, so the app's own note is left out there.
+IN_BROWSER = sys.platform == "emscripten"
+# Two tile colours (guide): freedom results and planning.
+TILE_FREE = "bg-gradient-blue-purple"
+TILE_PLAN = "bg-gradient-orange-yellow"
 
 if PLAIN:
+    # Four tabs at most, each led by one picture, number tiles beside it, spread and cost folded.
+    # Text that interprets results or judges the model moved to the drill-down report (the matching
+    # card's "Notes moved from the app" fold); the check, the conditions and the traps-and-wildlife
+    # illustration are in the reviewer layout (NWS_REVIEW=1).
     app_ui = ui.page_sidebar(
         _plain_sidebar(),
         # plots scale down with the card on narrow screens instead of overflowing it
-        ui.tags.style("#pfree_plot img, #premises_plot img { max-width: 100%; height: auto !important; } "
+        ui.tags.style("#pfree_plot img, #premises_plot img, #module_plot img, #neighbours_plot img "
+                      "{ max-width: 100%; height: auto !important; } "
                       ".bslib-page-title { white-space: normal; }"),
-        ui.div(PLAIN_NOTE, style=("font-size:0.92rem; color:#5a4a00; background:#fff8e1; "
-                                  "border-left:4px solid #e0a800; padding:6px 10px; margin:0 0 8px; "
-                                  "border-radius:4px;")),
+        *([] if IN_BROWSER else [
+            ui.div(PLAIN_NOTE, style=("font-size:0.92rem; color:#5a4a00; background:#fff8e1; "
+                                      "border-left:4px solid #e0a800; padding:6px 10px; margin:0 0 8px; "
+                                      "border-radius:4px;"))]),
         ui.navset_card_tab(
             ui.nav_panel(
                 "Zone freedom",
                 ui.output_ui("release_readout"),
-                ui.output_ui("intro_caution"),
-                ui.div(ui.markdown(FREE_MEANS), style=_CAPTION_STYLE),
-                ui.output_plot("pfree_plot", height="440px"),
-                ui.div(ui.markdown(BASELINE_NOTE), style=_CAPTION_STYLE),
-                ui.output_ui("rule_table"),
-                ui.output_ui("scorecard"),
-                ui.div(ui.markdown(BY_HAND), style=_CAPTION_STYLE),
+                ui.layout_columns(
+                    ui.output_plot("pfree_plot", height="440px"),
+                    ui.output_ui("scorecard"),
+                    col_widths=(9, 3),
+                ),
+                ui.accordion(
+                    ui.accordion_panel("Detection and spread", ui.output_ui("spread_tiles")),
+                    ui.accordion_panel("Cost (illustrative)", ui.output_ui("cost_tiles")),
+                    open=False, multiple=True,
+                ),
             ),
             ui.nav_panel(
-                "Introductions by month",
-                ui.p("Where new infested premises come from in each month of the run, as the "
-                     "introduction module works it out from the season, sterile-fly coverage, nearby "
-                     "detections and mitigations.", style="margin:4px 0 6px;"),
+                "Introductions",
                 ui.output_plot("module_plot", height="420px"),
-                ui.output_ui("module_note"),
             ),
             ui.nav_panel(
-                "What would have to be true",
-                ui.output_ui("must_be_true"),
-            ),
-            _neighbours_panel(),
-            _check_panel(),
-            ui.nav_panel(
-                "Inside one premises",
-                ui.p("How an infested premises looks, and how likely it is to be found, as the "
-                     "infestation ages.", style="margin:4px 0 6px;"),
+                "Inside one farm",
                 ui.output_plot("premises_plot", height="640px"),
             ),
-            _streams_panel(),
+            ui.nav_panel(
+                "Nearby counties",
+                ui.output_plot("neighbours_plot", height="420px"),
+            ),
         ),
-        title=f"New World Screwworm Freedom Dash: {COUNTY['name']} (worked example)",
+        title=f"Screwworm Freedom Dash: {COUNTY['name']}",
         fillable=False,
     )
 else:
@@ -1126,6 +1263,19 @@ else:
                     "*Scorecard burden and cost figures are **design-time projections at t = 0** over the full "
                     "(K, D) mixture including the post-detection response branch.*"
                 ),
+            ),
+            # moved from the plain layout on 2026-12-01 (app style guide): reviewer material
+            ui.nav_panel(
+                "Introductions by month",
+                ui.p("Where new infested premises come from in each month of the run, as the "
+                     "introduction module works it out from the season, sterile-fly coverage, nearby "
+                     "detections and mitigations.", style="margin:4px 0 6px;"),
+                ui.output_plot("module_plot", height="420px"),
+                ui.output_ui("module_note"),
+            ),
+            ui.nav_panel(
+                "What would have to be true",
+                ui.output_ui("must_be_true"),
             ),
             _neighbours_panel(),
             _check_panel(),
@@ -1299,6 +1449,25 @@ def _rule_times(p: dict) -> dict:
     return {t: round(round(t / dt) * dt, 6) for t, _ in RULE_DATES if t <= horizon + 1e-9}
 
 
+def _direct_labels(ax, x, curves, narrow):
+    """Label each curve on the plot (plain layout, app style guide 2026-12-01): at 55 percent of the
+    x range, the highest curve labelled above itself, the others below."""
+    fs = 6.5 if narrow else 8.5
+    n = len(x)
+    if not n:
+        return
+    k = int(0.55 * (n - 1))
+    vals = [float(np.asarray(y, dtype=float)[k]) for y, _, _ in curves]
+    top = int(np.nanargmax(vals))
+    for j, (y, text, colour) in enumerate(curves):
+        above = j == top
+        # above-left of the point for the top curve, below-right for the others, so a rising
+        # curve does not run through its own label
+        ax.annotate(text, xy=(float(x[k]), vals[j]), xytext=(-4, 9) if above else (6, -9),
+                    textcoords="offset points", ha="right" if above else "left",
+                    va="bottom" if above else "top", fontsize=fs, color=colour)
+
+
 def server(input, output, session):
 
     @reactive.calc
@@ -1453,10 +1622,10 @@ def server(input, output, session):
         fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 6.4), sharex=True)
         if PLAIN:
             lab = dict(shed="Animals carrying larvae", clin="Animals with a visible wound",
-                       y1="Fraction of animals", t1="Inside one infested premises",
+                       y1="Fraction of animals", t1="Inside one infested farm",
                        hse="Chance one inspection round finds it",
-                       hpass="Owner report rate (per day)", x="Days since the premises was infested",
-                       y2="Chance or rate", t2="How likely the premises is to be found")
+                       hpass="Owner report rate (per day)", x="Days since the farm was infested",
+                       y2="Chance or rate", t2="How likely the farm is found")
         else:
             lab = dict(shed=r"$p_{shed}(\tau)$ larvae-bearing fraction",
                        clin=r"$p_{clinical}(\tau)$ visible-wound fraction",
@@ -1471,7 +1640,11 @@ def server(input, output, session):
         ax1.set_title(lab["t1"])
         ymax = max(0.02, float(np.nanmax(wf["p_shed"])) * 1.15) if len(wf["p_shed"]) else 1.0
         ax1.set_ylim(0, min(1.02, ymax) if ymax < 0.5 else 1.02)
-        ax1.legend(loc="upper right", fontsize=6.5 if narrow else 9)
+        if PLAIN:
+            _direct_labels(ax1, tau, [(wf["p_shed"], lab["shed"], "#1f77b4"),
+                                      (wf["p_clinical"], lab["clin"], "#d62728")], narrow)
+        else:
+            ax1.legend(loc="upper right", fontsize=6.5 if narrow else 9)
         ax1.grid(alpha=0.25)
         ax2.plot(tau, wf["HSe"], color="#2ca02c", lw=2, label=lab["hse"])
         ax2.plot(tau, wf["h_pass"], color="#9467bd", lw=2, label=lab["hpass"])
@@ -1481,7 +1654,11 @@ def server(input, output, session):
         ax2.set_ylim(bottom=0)
         _w = float(tau[-1]) if len(tau) else 1.0
         ax2.set_xticks([_w * k / 4.0 for k in range(5)])
-        ax2.legend(loc="upper right", fontsize=6.5 if narrow else 9)
+        if PLAIN:
+            _direct_labels(ax2, tau, [(wf["HSe"], lab["hse"], "#2ca02c"),
+                                      (wf["h_pass"], lab["hpass"], "#9467bd")], narrow)
+        else:
+            ax2.legend(loc="upper right", fontsize=6.5 if narrow else 9)
         ax2.grid(alpha=0.25)
         fig.tight_layout()
         return fig
@@ -1521,9 +1698,14 @@ def server(input, output, session):
             ax.plot(ts[idx], pfree[idx], "o", color="#1f77b4", ms=5)
             ax.annotate("", xy=(ts[idx], pfree[idx] - 0.025), xytext=(ts[idx], pfree[idx] - 0.10),
                         arrowprops=dict(arrowstyle="-|>", color="0.35", lw=1.0, mutation_scale=8))
-        if rounds:
+        if rounds and PLAIN:
+            # app style guide (2026-12-01): lines and marks are labelled on the plot, no legend
+            idx = min(range(len(ts)), key=lambda i: abs(ts[i] - rounds[0]))
+            ax.annotate("inspection rounds", xy=(ts[idx], pfree[idx] - 0.10), xytext=(4, -10),
+                        textcoords="offset points", fontsize=6.5 if narrow else 8, color="0.35")
+        elif rounds:
             ax.plot([], [], ls="none", marker=r"$\uparrow$", color="0.35", ms=9,
-                    label="Inspection round" if PLAIN else "inspection round")
+                    label="inspection round")
         # Season shading (issue #56): the colder the month, the darker the band; month names on top.
         rows = module_rows() if PLAIN else None
         if rows is not None and input.season_on():
@@ -1536,15 +1718,26 @@ def server(input, output, session):
                 if j % every == 0 and 30.0 * j + 15.0 < ts[-1]:
                     ax.text(30.0 * j + 15.0, 1.03, row["month"], ha="center", va="bottom",
                             fontsize=6 if narrow else 7.5, color="0.35")
-            ax.fill_between([], [], [], color="#6baed6", alpha=0.3, label="Cold months: low fly activity")
+            if PLAIN:
+                jc = max(range(len(rows)), key=lambda j: 1.0 - float(rows[j]["activity"]))
+                if 30.0 * jc < ts[-1]:
+                    ax.text(min(30.0 * jc + 15.0, ts[-1] - 5.0), 0.06, "cold months", ha="center",
+                            va="bottom", fontsize=6 if narrow else 7.5, color="#2b6a99")
+            else:
+                ax.fill_between([], [], [], color="#6baed6", alpha=0.3, label="Cold months: low fly activity")
         # Official rule dates (2026-11-19): light dotted marks with one legend entry. Policy dates,
         # not model results; the table under the plot gives the model's value on each.
         marks = [(t, name) for t, name in RULE_DATES if t <= ts[-1] + 1e-9]
         for t, name in marks:
-            ax.axvline(t, color="0.5", lw=0.8, ls=":", alpha=0.8, zorder=1)
+            if PLAIN:
+                # plain: a short tick at the foot of the plot and its label, no full-height line
+                # (three lines at most per plot; app style guide 2026-12-01)
+                ax.plot([t], [0.0], marker="|", ms=8, color="0.45", clip_on=False, zorder=3)
+            else:
+                ax.axvline(t, color="0.5", lw=0.8, ls=":", alpha=0.8, zorder=1)
             ax.annotate(name, xy=(t, 0.03), xytext=(-2, 0), textcoords="offset points", rotation=90,
                         ha="right", va="bottom", fontsize=6 if narrow else 7.5, color="0.4")
-        if marks:
+        if marks and not PLAIN:
             ax.plot([], [], color="0.5", lw=0.8, ls=":",
                     label="Official rule dates (policy dates, not model results)")
         ax.axhline(thr, color="#2ca02c", lw=1.0, ls="--", alpha=0.7)
@@ -1552,8 +1745,11 @@ def server(input, output, session):
         ax.set_xlabel(xlab)
         ax.set_ylabel("Chance the zone is free")
         # narrow screens (phones): wrap the title and stack the legend so nothing is cut off
-        ax.set_title(FREEDOM_PLOT_TITLE.replace(", with", ",\nwith") if narrow else FREEDOM_PLOT_TITLE,
-                     pad=16 if rows is not None else 6)
+        if PLAIN:
+            ax.set_title(PLAIN_FREEDOM_TITLE, pad=16 if rows is not None else 6)
+        else:
+            ax.set_title(FREEDOM_PLOT_TITLE.replace(", with", ",\nwith") if narrow else FREEDOM_PLOT_TITLE,
+                         pad=16 if rows is not None else 6)
         ax.set_xlim(left=0)
         ax.set_ylim(0, 1.02)
         ticks = [0.0] + list(rounds)
@@ -1561,10 +1757,19 @@ def server(input, output, session):
         ax.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
         if PLAIN:
             ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
-        if PLAIN:   # below the axes, so the legend never covers the curve
-            ax.legend(loc="upper left" if narrow else "upper center",
-                      bbox_to_anchor=(-0.2, -0.16) if narrow else (0.5, -0.16), ncol=1 if narrow else 2,
-                      fontsize=7 if narrow else 9, frameon=False)
+        if PLAIN:
+            # direct labels instead of a legend (app style guide 2026-12-01): the solid curve at its
+            # end, the dashed baseline ("no surveillance") where it sits lowest
+            fs = 6.5 if narrow else 8.5
+            il = min(range(len(ts)), key=lambda i: abs(ts[i] - 0.33 * ts[-1]))
+            ax.annotate("given no detection so far", xy=(ts[il], max(pfree[:il + 1])), xytext=(0, 9),
+                        textcoords="offset points", ha="right", va="bottom", fontsize=fs, color="#1f77b4")
+            pb = tr["pbase"]
+            if pb:
+                ib = min(range(len(ts)), key=lambda i: pb[i])
+                ax.annotate("no surveillance", xy=(ts[ib], pb[ib]), xytext=(0, -12),
+                            textcoords="offset points", ha="center", va="top", fontsize=fs,
+                            color="#1f77b4", alpha=0.8)
         else:
             ax.legend(loc="lower left", fontsize=9)
         ax.grid(axis="y", alpha=0.25)   # no vertical grid lines: the curve crosses nothing
@@ -1585,13 +1790,14 @@ def server(input, output, session):
                   f"\n\n**What-if:** this result includes a what-if term for renewed infestations, "
                   f"set at a chance of {r['renewed']:.2f} per 30 days. It is not part of the default and cannot be tested until new data arrive.")
         if PLAIN:
-            rows = module_rows()
-            text = (_season_headline(out, r["round_times"], rows)
-                    if rows is not None and input.season_on() and r["round_times"]
-                    else _plain_headline(out, r["round_times"]))
-            return ui.div(ui.markdown(text + whatif),
-                          style=("font-size:1.1rem; padding:8px 12px; margin:4px 0 8px; "
-                                 "border-left:4px solid #2ca02c; background:#f0f8f0; border-radius:4px;"))
+            # App style guide (2026-12-01): no headline sentences; the plot and tiles carry the
+            # result (the headline wording moved to the report's scenario card). A short marker
+            # stays whenever the what-if term is on, so a screenshot is not mistaken for the default.
+            if r["renewed"] <= 0.0:
+                return None
+            return ui.div("What-if on",
+                          style=("font-size:0.95rem; padding:4px 10px; margin:4px 0 8px; display:inline-block; "
+                                 "border-left:4px solid #b45f06; background:#fdf3e7; border-radius:4px;"))
         # v0.6: the floor and the crossing are the LANE's own (release_threshold now reaches it
         # through preset_to_params), so the readout cannot disagree with the model about either.
         thr = float(out["release_threshold"])
@@ -1637,7 +1843,7 @@ def server(input, output, session):
     def intro_caution():
         # standing caution for scenarios that use the introduction module (the county scenarios);
         # nothing for the scenario checks and any scenario with the module off
-        if not input.module_on():
+        if PLAIN or not input.module_on():     # plain: the caution lives in the report (check card)
             return None
         return ui.div(ui.markdown(_intro_caution()), style=_CAPTION_STYLE)
 
@@ -1649,54 +1855,28 @@ def server(input, output, session):
         money = lambda x: f"${x:,.0f}"
         t_rel = s["t_release"]                              # v0.6: lane output, None = never reached
         if PLAIN:
-            last = max(r["round_times"]) if r["round_times"] else 0.0
+            # App style guide (2026-12-01): four freedom tiles beside the plot, titles of five words
+            # at most, no captions; planning tiles in the folds below (spread_tiles, cost_tiles).
             thr = float(s["release_threshold"])
+            last = max(r["round_times"]) if r["round_times"] else 0.0
             # owners never notice: inspections only. A second lane call, so skipped on long runs.
             weak = evaluate(dict(params_d(), rho_a=0.0)) if last <= 400.0 else None
-            results = ui.layout_columns(
+            held = _held_from(s, r["round_times"])
+            tiles = [
                 ui.value_box("Chance free at the start", _pct(s["p_free_by_time"][0.0], thr),
-                             theme="bg-gradient-indigo-blue"),
-                ui.value_box(f"Chance free at the last round (day {last:g})", _pct(s["P_free"], thr),
-                             theme="bg-gradient-blue-purple"),
-                ui.value_box(f"The same, if owners never report (day {last:g})",
+                             theme=TILE_FREE),
+                ui.value_box("Chance free at last round", _pct(s["P_free"], thr), theme=TILE_FREE),
+                ui.value_box("If owners never report",
                              _pct(weak["P_free"], thr) if weak is not None else "not computed",
-                             ui.p("Inspection rounds only."
-                                  if weak is not None else
-                                  "Runs up to 400 days only.",
-                                  style="font-size:0.8rem; margin:0;"),
-                             theme="bg-gradient-blue-purple"),
-                (ui.value_box(f"{_pct(thr)} reference line held to the end of the run",
-                              "no" if _held_from(s, r["round_times"]) is None
-                              else f"from day {_held_from(s, r['round_times']):g}",
-                              theme="bg-gradient-blue-purple")
+                             theme=TILE_FREE),
+                (ui.value_box(f"{_pct(thr)} line held from",
+                              "not held" if held is None else f"day {held:g}", theme=TILE_FREE)
                  if module_rows() is not None else
-                 ui.value_box(f"{_pct(thr)} reference line first reached",
+                 ui.value_box(f"{_pct(thr)} line first reached",
                               f"not by day {last:g}" if t_rel is None else f"day {float(t_rel):g}",
-                              theme="bg-gradient-blue-purple")),
-                col_widths=(3, 3, 3, 3),
-            )
-            planning = ui.layout_columns(
-                ui.value_box(f"Chance of no detection by day {last:g} (before any results)",
-                             _pct(1.0 - float(s["P_lost_freedom"])),
-                             ui.p(NO_DETECTION_NOTE, style="font-size:0.8rem; margin:0;"),
-                             theme="bg-gradient-orange-yellow"),
-                ui.value_box(f"Expected infested premises by day {last:g}",
-                             f"{s['cumulative_incidence']:.1f}", theme="bg-gradient-orange-yellow"),
-                ui.value_box("Chance of any spread between premises", _pct(s["P_R_gt0"]),
-                             theme="bg-gradient-purple-red"),
-                ui.value_box("Expected cost per premises (illustrative)", money(s["cost_share_per_farm"]),
-                             theme="bg-gradient-teal-cyan"),
-                ui.value_box("Expected total cost (illustrative)", money(s["expected_cost"]),
-                             theme="bg-gradient-cyan-blue"),
-                col_widths=(4, 4, 4, 6, 6),
-            )
-            return ui.TagList(
-                results,
-                ui.tags.h5("Planning", style="margin:18px 0 2px;"),
-                ui.p("Projections made at the start, before any inspection results. They are not "
-                     "part of the freedom estimate above.", style="font-size:0.9rem; margin:0 0 8px;"),
-                planning,
-            )
+                              theme=TILE_FREE)),
+            ]
+            return ui.div(*tiles, style="display:flex; flex-direction:column; gap:8px;")
         boxes = ui.layout_columns(
             ui.value_box("P_free at start (t = 0)", f"{s['p_free_by_time'][0.0]:.3f}",
                          theme="bg-gradient-indigo-blue"),
@@ -1720,6 +1900,30 @@ def server(input, output, session):
             f"({int(cb['n_insp'])} animal inspections) · rounds {money(cb['round_cost'])} ({cb['n_rounds']} rounds)."
         )
         return ui.TagList(boxes, breakdown)
+
+    @render.ui
+    def spread_tiles():
+        """Plain layout: the planning tiles on detection and spread (folded)."""
+        r = zone_outputs()
+        s = r["out"]
+        return ui.layout_columns(
+            ui.value_box("No detection by last round", _pct(1.0 - float(s["P_lost_freedom"])),
+                         theme=TILE_PLAN),
+            ui.value_box("Expected infested farms", f"{s['cumulative_incidence']:.1f}", theme=TILE_PLAN),
+            ui.value_box("Chance of spread between farms", _pct(s["P_R_gt0"]), theme=TILE_PLAN),
+            col_widths=(4, 4, 4),
+        )
+
+    @render.ui
+    def cost_tiles():
+        """Plain layout: the illustrative cost tiles (folded)."""
+        s = zone_outputs()["out"]
+        money = lambda x: f"${x:,.0f}"
+        return ui.layout_columns(
+            ui.value_box("Cost per farm", money(s["cost_share_per_farm"]), theme=TILE_PLAN),
+            ui.value_box("Total cost", money(s["expected_cost"]), theme=TILE_PLAN),
+            col_widths=(6, 6),
+        )
 
     @render.ui
     def doubling_caption():
@@ -1774,7 +1978,8 @@ def server(input, output, session):
         rows = module_rows()
         fig, ax = plt.subplots(figsize=(9, 4.2))
         if rows is None:
-            ax.text(0.5, 0.5, "The introduction module is off in this scenario:\nthe introduction rate is constant.",
+            ax.text(0.5, 0.5, "Constant introduction rate" if PLAIN else
+                    "The introduction module is off in this scenario:\nthe introduction rate is constant.",
                     ha="center", va="center"); ax.axis("off")
             return fig
         base = float(input.intro_rate()) * intro_ref_factor(pack()) * 30.0
@@ -1792,10 +1997,28 @@ def server(input, output, session):
                           f"per 30 days, {renewed:.2f} expected)"))
         step = max(1, len(rows) // 18)
         ax.set_xticks(x[::step]); ax.set_xticklabels([r["month"] for r in rows][::step])
-        ax.set_ylabel("Expected new infested premises per month")
+        ax.set_ylabel("Expected new infested farms per month" if PLAIN else
+                      "Expected new infested premises per month")
         ax.set_xlabel("Month of the run")
-        ax.legend(frameon=False, ncol=3 if renewed <= 0.0 else 2, loc="upper center",
-                  bbox_to_anchor=(0.5, -0.16))
+        if PLAIN:
+            ax.set_title("New infested farms by month")
+        if PLAIN:
+            # bands labelled beside the last bar, no legend (app style guide 2026-12-01)
+            j = len(rows) - 1
+            tops = [(fly[j], "Flies arriving", "#1f77b4", 0.0), (mv[j], "Moved animals", "#ff7f0e", fly[j]),
+                    (wl[j], "Wildlife", "#2ca02c", fly[j] + mv[j])]
+            if renewed > 0.0:
+                tops.append((renewed, "What-if", "#555555", fly[j] + mv[j] + wl[j]))
+            last_y = -1.0
+            ymax = max(a + b + c for a, b, c in zip(fly, mv, wl)) + max(renewed, 0.0)
+            for h, text, colour, bottom in tops:
+                y = max(bottom + h / 2.0, last_y + 0.06 * ymax)
+                ax.text(j + 0.5, y, text, ha="left", va="center", fontsize=8.5, color=colour)
+                last_y = y
+            ax.set_xlim(-0.6, len(rows) + 1.6)
+        else:
+            ax.legend(frameon=False, ncol=3 if renewed <= 0.0 else 2, loc="upper center",
+                      bbox_to_anchor=(0.5, -0.16))
         ax.grid(axis="y", alpha=0.25)
         fig.tight_layout()
         return fig
@@ -2029,6 +2252,36 @@ between them.
         by = _linked_by_county()
         g = sorted(TABLES["group"], key=lambda x: int(x["round"]))
         x = [int(r["round"]) for r in g]
+        if PLAIN:
+            # plain (app style guide 2026-12-01): the worked-example county and the band for all
+            # counties together, labelled on the plot; the per-county lines are in the report's
+            # linked-counties card and the reviewer layout
+            lead = TABLES["summary"]["group"][0]
+            n = len(TABLES["summary"]["group"])
+            lo_b = [float(r["group_free_if_independent"]) for r in g]
+            hi_b = [float(r["group_free_upper_bound"]) for r in g]
+            ax.fill_between(x, lo_b, hi_b, color="0.6", alpha=0.3, lw=0)
+            xl = [int(r["round"]) for r in by[lead]]
+            yl = [float(r["p_free"]) for r in by[lead]]
+            ax.plot(xl, yl, lw=2.4, marker="o", ms=3, color="#1f77b4")
+            ax.annotate(f"{lead} County", xy=(xl[-1], yl[-1]), xytext=(-4, 6), textcoords="offset points",
+                        ha="right", va="bottom", fontsize=8.5, color="#1f77b4")
+            mid = len(x) // 2
+            ax.text(x[mid], 0.5 * (lo_b[mid] + hi_b[mid]), f"all {n} counties free", ha="center",
+                    va="center", fontsize=8.5, color="0.3")
+            ax.set_xticks(x)
+            ax.set_xticklabels([f"{date.fromisoformat(r['date']):%b}\n{date.fromisoformat(r['date']):%Y}"
+                                if i in (0, len(g) - 1) or r["date"][5:7] == "01"
+                                else f"{date.fromisoformat(r['date']):%b}" for i, r in enumerate(g)])
+            ax.set_ylim(0, 1.02)
+            ax.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
+            ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
+            ax.set_ylabel("Chance free")
+            ax.set_xlabel("Inspection round (month)")
+            ax.set_title(f"{lead} County and its neighbours")
+            ax.grid(axis="y", alpha=0.25)
+            fig.tight_layout()
+            return fig
         ax.fill_between(x, [float(r["group_free_if_independent"]) for r in g],
                         [float(r["group_free_upper_bound"]) for r in g], color="0.6", alpha=0.25, lw=0,
                         label="All counties free: between independent counties and the lowest county")
