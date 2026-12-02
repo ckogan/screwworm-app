@@ -1221,7 +1221,7 @@ if PLAIN:
                 ui.output_plot("neighbours_plot", height="420px"),
             ),
         ),
-        title=f"Screwworm Freedom Dash: {COUNTY['name']}",
+        title=f"New World Screwworm Freedom Dash: {COUNTY['name']}",
         fillable=False,
     )
 else:
@@ -1761,9 +1761,19 @@ def server(input, output, session):
             # direct labels instead of a legend (app style guide 2026-12-01): the solid curve at its
             # end, the dashed baseline ("no surveillance") where it sits lowest
             fs = 6.5 if narrow else 8.5
-            il = min(range(len(ts)), key=lambda i: abs(ts[i] - 0.33 * ts[-1]))
-            ax.annotate("given no detection so far", xy=(ts[il], max(pfree[:il + 1])), xytext=(0, 9),
-                        textcoords="offset points", ha="right", va="bottom", fontsize=fs, color="#1f77b4")
+            # beside the curve where it first rises through 60% (the open space right of the climb,
+            # clear of the reference line at phone width too); if it never climbs through 60%, at
+            # the left edge above its highest point over the first 30% of the run
+            cross = next((i for i in range(1, len(ts)) if pfree[i - 1] < 0.6 <= pfree[i]), None)
+            if cross is not None:
+                ax.annotate("given no detection so far", xy=(ts[cross], 0.6), xytext=(6, 0),
+                            textcoords="offset points", ha="left", va="center", fontsize=fs,
+                            color="#1f77b4")
+            else:
+                il = min(range(len(ts)), key=lambda i: abs(ts[i] - 0.3 * ts[-1]))
+                ax.annotate("given no detection so far", xy=(ts[0], max(pfree[:il + 1])), xytext=(4, 8),
+                            textcoords="offset points", ha="left", va="bottom", fontsize=fs,
+                            color="#1f77b4")
             pb = tr["pbase"]
             if pb:
                 ib = min(range(len(ts)), key=lambda i: pb[i])
@@ -1773,7 +1783,14 @@ def server(input, output, session):
         else:
             ax.legend(loc="lower left", fontsize=9)
         ax.grid(axis="y", alpha=0.25)   # no vertical grid lines: the curve crosses nothing
-        fig.tight_layout()
+        if PLAIN:
+            # Layout at draw time (2026-12-01): Shiny resizes the figure to the output box after this
+            # function returns, so margins fixed here by tight_layout() were computed for the wrong
+            # size and the y-axis label was cut off in the browser build. The tight layout engine
+            # runs again when the figure is saved, at its final size.
+            fig.set_layout_engine("tight")
+        else:
+            fig.tight_layout()
         return fig
 
     # (The v0.6 "dense points sit low under aged leftovers" caption that stood here was removed on
