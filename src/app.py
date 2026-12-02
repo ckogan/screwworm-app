@@ -1102,11 +1102,61 @@ DG_NOTES = {
                            "recover.", False),
 }
 
-DG_NOT_HERE = ("Not on this picture yet, so only in the list view: the zone (number of farms, "
-               "spread between farms, clearing and release, the response after a detection), "
-               "introductions from outside, the season, mitigations, the inspection schedule "
-               "(how often and how many farms), infestations left over at the start, the share "
-               "of animals infested when a farm is first infested, the reference line and costs.")
+# The zone picture (second pass, 2026-12-01; changes/2026-11-20-clickable-diagram/README.md,
+# "Zone picture"). Same shape as DG_ITEMS, with an optional fourth entry: (link text, href).
+# The picture is changes/2026-09-23-model-diagram/model_zone.svg redrawn inline (DG_SVG_ZONE).
+DG_ITEMS.update({
+    "z_farms": ("Farms in the zone", "How many farms the zone holds.", ["M"]),
+    "z_start": ("Already infested at start",
+                "Infested farms not yet found at the start.",
+                ["k0_mean", "age0_scale"]),
+    "z_arrive": ("New arrivals", "Infested farms arriving from outside the zone.",
+                 ["intro_rate"], ("How introductions work", "../report/#intro")),
+    "z_spread": ("Spread between farms", "Flies and moved animals infest other farms.",
+                 ["spread_on", "doubling_time", "spread_move_share"]),
+    "z_lockdown": ("Response after a detection", "Spread is cut, and farms are released.",
+                   ["beta_lockdown_multiplier", "release_on", "release_mean"]),
+    "z_rounds": ("Inspection rounds", "How often rounds run, and how many farms.",
+                 ["round_interval", "n_farms_per_round", "period_days"]),
+    "z_owner": ("Owner reports", "An owner notices a wound and reports it.",
+                ["owner_contact_interval", "rho_r", "rho_a"]),
+    "z_leave": ("Farms leaving the count", "When an infested farm stops being counted.",
+                ["course_end_on", "clearance_on", "clearance_mean"]),
+})
+
+# Zone notes. The second entry may name the report card when its key differs from the input id
+# (intro_rate -> mean_intro_interval, release_mean -> mean_recovery_time; build_review.py
+# SENS_KEY_TO_PARAM and SME_PICTURE). Grades with a card copy SME_OPENING or the NEW_PARAMS
+# opening; k0_mean and age0_scale copy priors_design.md ("Initial state", marked guessed); the
+# scenario, programme and switch inputs are "operational and design dials" there and are not
+# graded; clearance_mean follows the zone clearance row (the 21 d is a release rule for found
+# farms, so no source covers farms not found).
+DG_NOTES.update({
+    "M": ("A scenario setting. Not graded.", False),
+    "k0_mean": ("Evidence: no data, assumed. One undetected farm is a starting point.", False),
+    "age0_scale": ("Evidence: no data, assumed. About one course of infestation on a farm.",
+                   False),
+    "intro_rate": ("Evidence: counted from reports. An active zone is taken to lie next to this "
+                   "one throughout.", "mean_intro_interval"),
+    "spread_on": ("A switch. Not graded.", False),
+    "doubling_time": ("Evidence: converted from a related setting. One series of wild deer "
+                      "deaths is taken to apply to farms.", True),
+    "spread_move_share": ("Evidence: no data, assumed. Flies are taken to carry most spread.",
+                          True),
+    "beta_lockdown_multiplier": ("Evidence: little data. Sterile flies and movement controls "
+                                 "cut spread, and the cut is never lifted.", True),
+    "release_on": ("A switch. Not graded.", False),
+    "release_mean": ("Evidence: bounded by published sources. The release rule for treated "
+                     "farms is taken to apply to every counted farm.", "mean_recovery_time"),
+    "round_interval": ("A programme setting. Not graded.", False),
+    "n_farms_per_round": ("A programme setting. Not graded.", False),
+    "period_days": ("A scenario setting. Not graded.", False),
+    "course_end_on": ("A switch. Not graded.", False),
+    "clearance_on": ("A switch, off by default. Not graded.", False),
+    "clearance_mean": ("Not graded. The value is a release rule for found farms.", False),
+})
+
+DG_NOT_HERE = "More in the list view: season, mitigations, costs."
 
 DG_CSS = """
 #dg_bar { display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px 18px; margin:0 0 8px; }
@@ -1135,6 +1185,11 @@ DG_CSS = """
 .dg-hit:hover .dg-box, .dg-hit:focus .dg-box, .dg-hit.on .dg-box { stroke:#1F5F99; stroke-width:4; }
 .dg-hit:hover .dg-line, .dg-hit:focus .dg-line, .dg-hit.on .dg-line { stroke-width:4; }
 .dg-hit .dg-pillval { fill:#1F5F99; font-weight:700; }
+#dg_views { display:flex; align-items:center; gap:6px; margin:0 0 6px; flex-wrap:wrap; }
+#dg_views .dg-vbtn { border:1px solid #1F5F99; background:#fff; color:#1F5F99; border-radius:14px;
+  padding:2px 12px; font-size:0.9rem; }
+#dg_views .dg-vbtn.on { background:#1F5F99; color:#fff; }
+#dg_views .dg-vtitle { font-weight:600; margin-left:6px; }
 #dg_small { display:none; }
 @media (max-width: 700px) {
   #dg_wrap { display:none; }
@@ -1234,6 +1289,150 @@ DG_SVG = """
 </svg>
 """
 
+# The zone picture: changes/2026-09-23-model-diagram/model_zone.svg redrawn inline. The left
+# pills are taller to hold a value, a "Takes them out" pill is added for the course-end and
+# clearance exits, the lockdown box holds its value, the title and the foot note are dropped.
+DG_SVG_ZONE = """
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="48 124 1504 608" role="img"
+ aria-label="The zone: how infested farms are added, found and leave the count"
+ font-family="Lato, 'Noto Sans', Arial, sans-serif">
+<text x="56" y="138" font-size="17" font-weight="700" fill="#66717D" letter-spacing="2.5">IN</text>
+<text x="404" y="138" font-size="17" font-weight="700" fill="#66717D" letter-spacing="2.5">TRACKED</text>
+<text x="1124" y="138" font-size="17" font-weight="700" fill="#66717D" letter-spacing="2.5">OUT</text>
+<rect x="404" y="160" width="628" height="564" rx="20" fill="#F2F4F6"/>
+<g class="dg-hit" data-el="z_farms" tabindex="0" role="button">
+<title>Click to change the number of farms in the zone</title>
+<rect x="430" y="186" width="300" height="72" fill="transparent"/>
+<text x="436" y="214" font-size="26" font-weight="700" fill="#1B2530">Farms in the zone</text>
+<rect class="dg-badge" x="436" y="224" width="150" height="30" rx="15"/>
+<text class="dg-val" data-badge="z_farms" x="511" y="245" font-size="18" text-anchor="middle"></text>
+</g>
+<circle cx="458" cy="272" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="562" cy="272" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="666" cy="272" r="14" fill="#C94F16"/>
+<circle cx="770" cy="272" r="14" fill="#C94F16"/>
+<circle cx="874" cy="272" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="978" cy="272" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="458" cy="348" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="562" cy="348" r="14" fill="#C94F16"/>
+<circle cx="666" cy="348" r="14" fill="#C94F16"/>
+<circle cx="770" cy="348" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="874" cy="348" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="978" cy="348" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="458" cy="424" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="562" cy="424" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="666" cy="424" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="770" cy="424" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="874" cy="424" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="978" cy="424" r="14" fill="#C94F16"/>
+<circle cx="458" cy="500" r="14" fill="#C94F16"/>
+<circle cx="562" cy="500" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="666" cy="500" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="770" cy="500" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="874" cy="500" r="14" fill="#C94F16"/>
+<circle cx="978" cy="500" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="562" cy="424" r="22" fill="none" stroke="#1F5F99" stroke-width="2.5" stroke-dasharray="6.91 4.61" transform="rotate(-90 562 424)"/>
+<circle cx="874" cy="272" r="22" fill="none" stroke="#1F5F99" stroke-width="2.5" stroke-dasharray="6.91 4.61" transform="rotate(-90 874 272)"/>
+<circle cx="874" cy="500" r="22" fill="none" stroke="#1F5F99" stroke-width="2.5" stroke-dasharray="6.91 4.61" transform="rotate(-90 874 500)"/>
+<circle cx="978" cy="348" r="22" fill="none" stroke="#1F5F99" stroke-width="2.5" stroke-dasharray="6.91 4.61" transform="rotate(-90 978 348)"/>
+<circle cx="978" cy="424" r="22" fill="none" stroke="#1F5F99" stroke-width="3"/>
+<text x="874" y="544" font-size="17" font-weight="700" fill="#1F5F99" text-anchor="middle">Missed</text>
+<text x="978" y="468" font-size="17" font-weight="700" fill="#1F5F99" text-anchor="middle">Found</text>
+<g class="dg-hit" data-el="z_spread" tabindex="0" role="button">
+<title>Click to change spread between farms</title>
+<rect class="dg-box" x="56" y="364" width="290" height="60" rx="30" fill="#FBE9DF" stroke="#C94F16" stroke-width="2"/>
+<text x="201" y="390" font-size="20" fill="#1B2530" text-anchor="middle">Spread between farms</text>
+<text class="dg-pillval" data-badge="z_spread" x="201" y="414" font-size="16" text-anchor="middle"></text>
+<path class="dg-line" d="M569 332 Q614.0 298 654 326" fill="none" stroke="#C94F16" stroke-width="2.5"/>
+<path d="M0 0 L-14 -6.5 L-14 6.5 Z" fill="#C94F16" transform="translate(659 331) rotate(42)"/>
+</g>
+<g class="dg-hit" data-el="z_lockdown" tabindex="0" role="button">
+<title>Click to change the response after a detection</title>
+<rect class="dg-box" x="834" y="184" width="150" height="56" rx="8" fill="#fff" stroke="#1F5F99" stroke-width="2"/>
+<text x="909" y="207" font-size="17" font-weight="700" fill="#1F5F99" text-anchor="middle">Initiate lockdown</text>
+<text class="dg-pillval" data-badge="z_lockdown" x="909" y="230" font-size="13" text-anchor="middle"></text>
+<path class="dg-line" d="M673 256 Q718.0 222 758 250" fill="none" stroke="#C94F16" stroke-width="2.5" stroke-dasharray="7 5 2 5"/>
+<path d="M0 0 L-14 -6.5 L-14 6.5 Z" fill="#C94F16" transform="translate(763 255) rotate(42)"/>
+</g>
+<path d="M1002 424 H1014 V212 H997" fill="none" stroke="#1F5F99" stroke-width="2"/>
+<path d="M984 212 L998 205.5 L998 218.5 Z" fill="#1F5F99"/>
+<path d="M834 212 C738 212, 718 212, 718 223" fill="none" stroke="#1F5F99" stroke-width="2"/>
+<path d="M718 236 L711.5 222 L724.5 222 Z" fill="#1F5F99"/>
+<circle cx="450" cy="594" r="14" fill="#C94F16"/>
+<circle cx="708" cy="594" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="876" cy="594" r="11" fill="#fff" stroke="#CDD3DA" stroke-width="2"/>
+<circle cx="876" cy="594" r="22" fill="none" stroke="#1F5F99" stroke-width="2.5" stroke-dasharray="6.91 4.61" transform="rotate(-90 876 594)"/>
+<text x="482" y="600" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Infested, not yet found</text>
+<text x="740" y="600" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Not infested</text>
+<text x="908" y="600" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Inspected</text>
+<path d="M482 628 L468 621.5 L468 634.5 Z" fill="#C94F16"/>
+<text x="492" y="634" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Between-farm spread</text>
+<path d="M770 628 L756 621.5 L756 634.5 Z" fill="#C94F16"/>
+<text x="780" y="634" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Spread reduced after lockdown</text>
+<text x="1148" y="628" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Projected at the start; placeholder cost weights</text>
+<text x="56" y="214" font-size="20" font-weight="700" fill="#C94F16">Adds infested farms</text>
+<g class="dg-hit" data-el="z_start" tabindex="0" role="button">
+<title>Click to change the farms infested at the start</title>
+<rect class="dg-box" x="56" y="228" width="290" height="60" rx="30" fill="#FBE9DF" stroke="#C94F16" stroke-width="2"/>
+<text x="201" y="254" font-size="20" fill="#1B2530" text-anchor="middle">Already infested at start</text>
+<text class="dg-pillval" data-badge="z_start" x="201" y="278" font-size="16" text-anchor="middle"></text>
+</g>
+<g class="dg-hit" data-el="z_arrive" tabindex="0" role="button">
+<title>Click to change new arrivals from outside</title>
+<rect class="dg-box" x="56" y="296" width="290" height="60" rx="30" fill="#FBE9DF" stroke="#C94F16" stroke-width="2"/>
+<text x="201" y="322" font-size="20" fill="#1B2530" text-anchor="middle">New arrivals from outside</text>
+<text class="dg-pillval" data-badge="z_arrive" x="201" y="346" font-size="16" text-anchor="middle"></text>
+</g>
+<path d="M352 228 H362 V424 H352" fill="none" stroke="#C94F16" stroke-width="2.5"/>
+<line x1="362" y1="326" x2="391" y2="326" stroke="#C94F16" stroke-width="2.5"/>
+<path d="M404 326 L390 319.5 L390 332.5 Z" fill="#C94F16"/>
+<text x="56" y="462" font-size="20" font-weight="700" fill="#1F5F99">Finds them</text>
+<g class="dg-hit" data-el="z_rounds" tabindex="0" role="button">
+<title>Click to change the inspection rounds</title>
+<rect class="dg-box" x="56" y="476" width="290" height="60" rx="30" fill="#E3EEF7" stroke="#1F5F99" stroke-width="2"/>
+<text x="201" y="502" font-size="20" fill="#1B2530" text-anchor="middle">Inspection rounds</text>
+<text class="dg-pillval" data-badge="z_rounds" x="201" y="526" font-size="16" text-anchor="middle"></text>
+</g>
+<g class="dg-hit" data-el="z_owner" tabindex="0" role="button">
+<title>Click to change how owners report</title>
+<rect class="dg-box" x="56" y="544" width="290" height="60" rx="30" fill="#E3EEF7" stroke="#1F5F99" stroke-width="2"/>
+<text x="201" y="570" font-size="20" fill="#1B2530" text-anchor="middle">Owner reports</text>
+<text class="dg-pillval" data-badge="z_owner" x="201" y="594" font-size="16" text-anchor="middle"></text>
+</g>
+<path d="M352 476 H362 V604 H352" fill="none" stroke="#1F5F99" stroke-width="2.5"/>
+<line x1="362" y1="540" x2="391" y2="540" stroke="#1F5F99" stroke-width="2.5"/>
+<path d="M404 540 L390 533.5 L390 546.5 Z" fill="#1F5F99"/>
+<text x="56" y="642" font-size="20" font-weight="700" fill="#47525E">Takes them out</text>
+<g class="dg-hit" data-el="z_leave" tabindex="0" role="button">
+<title>Click to change when a farm leaves the count</title>
+<rect class="dg-box" x="56" y="656" width="290" height="60" rx="30" fill="#F2F4F6" stroke="#C4CBD3" stroke-width="2"/>
+<text x="201" y="682" font-size="20" fill="#1B2530" text-anchor="middle">Farms leaving the count</text>
+<text class="dg-pillval" data-badge="z_leave" x="201" y="706" font-size="16" text-anchor="middle"></text>
+</g>
+<line x1="404" y1="686" x2="361" y2="686" stroke="#47525E" stroke-width="2.5"/>
+<path d="M348 686 L362 679.5 L362 692.5 Z" fill="#47525E"/>
+<text x="1124" y="214" font-size="26" font-weight="700" fill="#1B2530" text-anchor="start">Chance no farm is infested</text>
+<text x="1124" y="244" font-size="20" font-weight="400" fill="#47525E" text-anchor="start">if searching finds nothing more, so no lockdown</text>
+<clipPath id="dg_zplot"><rect x="1124" y="266" width="420" height="180" rx="12"/></clipPath>
+<polygon clip-path="url(#dg_zplot)" points="1124,446 1124.0,383.0 1127.5,376.9 1131.0,371.1 1134.5,365.7 1138.0,360.6 1141.5,355.9 1145.0,351.4 1148.5,347.2 1152.0,343.3 1155.5,339.6 1159.0,336.1 1162.5,332.9 1166.0,329.9 1169.5,327.0 1173.0,324.4 1176.5,321.8 1180.0,319.5 1183.5,317.3 1187.0,315.2 1190.5,313.3 1194.0,311.5 1197.5,309.8 1201.0,308.2 1204.5,306.7 1208.0,305.3 1211.5,303.9 1215.0,302.7 1218.5,301.5 1222.0,300.4 1225.5,299.4 1229.0,298.5 1232.5,297.6 1236.0,296.7 1239.5,295.9 1243.0,295.2 1246.5,294.5 1250.0,293.8 1253.5,293.2 1257.0,292.7 1260.5,292.1 1264.0,291.6 1267.5,291.1 1271.0,290.7 1274.5,290.3 1278.0,289.9 1281.5,289.5 1285.0,289.2 1288.5,288.9 1292.0,288.6 1295.5,288.3 1299.0,288.0 1302.5,287.8 1306.0,287.5 1309.5,287.3 1313.0,287.1 1316.5,286.9 1320.0,286.7 1323.5,286.6 1327.0,286.4 1330.5,286.3 1334.0,286.1 1337.5,286.0 1341.0,285.9 1344.5,285.7 1348.0,285.6 1351.5,285.5 1355.0,285.4 1358.5,285.4 1362.0,285.3 1365.5,285.2 1369.0,285.1 1372.5,285.0 1376.0,285.0 1379.5,284.9 1383.0,284.9 1386.5,284.8 1390.0,284.8 1393.5,284.7 1397.0,284.7 1400.5,284.6 1404.0,284.6 1407.5,284.6 1411.0,284.5 1414.5,284.5 1418.0,284.5 1421.5,284.4 1425.0,284.4 1428.5,284.4 1432.0,284.4 1435.5,284.3 1439.0,284.3 1442.5,284.3 1446.0,284.3 1449.5,284.3 1453.0,284.2 1456.5,284.2 1460.0,284.2 1463.5,284.2 1467.0,284.2 1470.5,284.2 1474.0,284.2 1477.5,284.2 1481.0,284.1 1484.5,284.1 1488.0,284.1 1491.5,284.1 1495.0,284.1 1498.5,284.1 1502.0,284.1 1505.5,284.1 1509.0,284.1 1512.5,284.1 1516.0,284.1 1519.5,284.1 1523.0,284.1 1526.5,284.1 1530.0,284.1 1533.5,284.1 1537.0,284.1 1540.5,284.0 1544.0,284.0 1544,446" fill="#F2F4F6"/>
+<polyline clip-path="url(#dg_zplot)" points="1124.0,383.0 1127.5,376.9 1131.0,371.1 1134.5,365.7 1138.0,360.6 1141.5,355.9 1145.0,351.4 1148.5,347.2 1152.0,343.3 1155.5,339.6 1159.0,336.1 1162.5,332.9 1166.0,329.9 1169.5,327.0 1173.0,324.4 1176.5,321.8 1180.0,319.5 1183.5,317.3 1187.0,315.2 1190.5,313.3 1194.0,311.5 1197.5,309.8 1201.0,308.2 1204.5,306.7 1208.0,305.3 1211.5,303.9 1215.0,302.7 1218.5,301.5 1222.0,300.4 1225.5,299.4 1229.0,298.5 1232.5,297.6 1236.0,296.7 1239.5,295.9 1243.0,295.2 1246.5,294.5 1250.0,293.8 1253.5,293.2 1257.0,292.7 1260.5,292.1 1264.0,291.6 1267.5,291.1 1271.0,290.7 1274.5,290.3 1278.0,289.9 1281.5,289.5 1285.0,289.2 1288.5,288.9 1292.0,288.6 1295.5,288.3 1299.0,288.0 1302.5,287.8 1306.0,287.5 1309.5,287.3 1313.0,287.1 1316.5,286.9 1320.0,286.7 1323.5,286.6 1327.0,286.4 1330.5,286.3 1334.0,286.1 1337.5,286.0 1341.0,285.9 1344.5,285.7 1348.0,285.6 1351.5,285.5 1355.0,285.4 1358.5,285.4 1362.0,285.3 1365.5,285.2 1369.0,285.1 1372.5,285.0 1376.0,285.0 1379.5,284.9 1383.0,284.9 1386.5,284.8 1390.0,284.8 1393.5,284.7 1397.0,284.7 1400.5,284.6 1404.0,284.6 1407.5,284.6 1411.0,284.5 1414.5,284.5 1418.0,284.5 1421.5,284.4 1425.0,284.4 1428.5,284.4 1432.0,284.4 1435.5,284.3 1439.0,284.3 1442.5,284.3 1446.0,284.3 1449.5,284.3 1453.0,284.2 1456.5,284.2 1460.0,284.2 1463.5,284.2 1467.0,284.2 1470.5,284.2 1474.0,284.2 1477.5,284.2 1481.0,284.1 1484.5,284.1 1488.0,284.1 1491.5,284.1 1495.0,284.1 1498.5,284.1 1502.0,284.1 1505.5,284.1 1509.0,284.1 1512.5,284.1 1516.0,284.1 1519.5,284.1 1523.0,284.1 1526.5,284.1 1530.0,284.1 1533.5,284.1 1537.0,284.1 1540.5,284.0 1544.0,284.0" fill="none" stroke="#1B2530" stroke-width="4"/>
+<rect x="1124" y="266" width="420" height="180" rx="12" fill="none" stroke="#C4CBD3" stroke-width="1.5"/>
+<text x="1524" y="318.0" font-size="20" font-weight="400" fill="#47525E" text-anchor="end">Levels off: arrivals continue</text>
+<text x="1124" y="476" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Time since last detection</text>
+<text x="1114" y="272" font-size="17" font-weight="400" fill="#47525E" text-anchor="end">100%</text>
+<text x="1114" y="446" font-size="17" font-weight="400" fill="#47525E" text-anchor="end">0</text>
+<line x1="1032" y1="356.0" x2="1111" y2="356.0" stroke="#1B2530" stroke-width="2.5"/>
+<path d="M1124 356.0 L1110 349.5 L1110 362.5 Z" fill="#1B2530"/>
+<rect x="1124" y="506" width="420" height="138" rx="12" fill="#fff" stroke="#C4CBD3" stroke-width="1.5"/>
+<line x1="1032" y1="575.0" x2="1111" y2="575.0" stroke="#1B2530" stroke-width="2.5"/>
+<path d="M1124 575.0 L1110 568.5 L1110 581.5 Z" fill="#1B2530"/>
+<text x="1148" y="542" font-size="20" font-weight="700" fill="#1B2530" text-anchor="start">Expected new infested farms</text>
+<text x="1148" y="572" font-size="20" font-weight="700" fill="#1B2530" text-anchor="start">Expected cost</text>
+<text x="1148" y="602" font-size="17" font-weight="700" fill="#1F5F99" text-anchor="start">All outcomes: lockdown lowers these</text>
+<text x="1148" y="628" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Projected at the start; placeholder cost weights</text>
+</svg>
+"""
+
 DG_JS = r"""
 (function () {
   var CFG = __DG_CFG__;
@@ -1262,8 +1461,33 @@ DG_JS = r"""
     inspect: function () {
       return g(val('n_animals_per_round')) + ' looked at, finds ' + pct(val('Se_animal')) + ' of infested';
     },
-    owner: function () { return 'notices ' + pct(val('rho_a')) + ', ' + wait(val('rho_r')); }
+    owner: function () { return 'notices ' + pct(val('rho_a')) + ', ' + wait(val('rho_r')); },
+    z_farms: function () { return g(val('M')) + ' farms'; },
+    z_start: function () {
+      var k = val('k0_mean'); if (!(k > 0)) return 'none';
+      return g(k) + ' expected, ' + days(val('age0_scale')) + ' old';
+    },
+    z_arrive: function () {
+      var r = val('intro_rate'); if (!(r > 0)) return 'none';
+      return '1 per ' + Math.round(1 / r) + ' days' + (val('module_on') ? ', warm month' : '');
+    },
+    z_spread: function () {
+      return val('spread_on') ? 'doubles every ' + days(val('doubling_time')) : 'off';
+    },
+    z_lockdown: function () { return pct(val('beta_lockdown_multiplier')) + ' of spread remains'; },
+    z_rounds: function () {
+      return g(val('n_farms_per_round')) + ' farms every ' + days(val('round_interval'));
+    },
+    z_owner: function () { return 'notices ' + pct(val('rho_a')) + ', ' + wait(val('rho_r')); },
+    z_leave: function () {
+      var p = [];
+      if (val('course_end_on')) p.push('when its course ends');
+      if (val('clearance_on')) p.push('after ' + days(val('clearance_mean')));
+      return p.length ? p.join(' or ') : 'never';
+    }
   };
+  function onoff(v) { return v ? 'on' : 'off'; }
+  function farms(v) { return g(v) + (+g(v) === 1 ? ' farm' : ' farms'); }
   var NOW = {
     rho_r: function (v) { return g(v) + ' per day (' + wait(v) + ')'; },
     recovery_within_on: function (v) { return v ? 'on' : 'off'; },
@@ -1271,7 +1495,15 @@ DG_JS = r"""
     rho_a: function (v) { return g(v) + ' (' + pct(v) + ')'; },
     f_clinical_max: function (v) { return g(v) + ' (' + pct(v) + ')'; },
     N_herd: function (v) { return g(v) + ' animals'; },
-    n_animals_per_round: function (v) { return g(v) + ' animals'; }
+    n_animals_per_round: function (v) { return g(v) + ' animals'; },
+    M: farms, n_farms_per_round: farms,
+    k0_mean: function (v) { return farms(v) + ' (expected)'; },
+    intro_rate: function (v) {
+      return (+v).toFixed(4) + ' per day' + (v > 0 ? ' (1 per ' + Math.round(1 / v) + ' days)' : '');
+    },
+    spread_move_share: function (v) { return g(v) + ' (' + pct(v) + ')'; },
+    beta_lockdown_multiplier: function (v) { return g(v) + ' (' + pct(v) + ' of spread remains)'; },
+    spread_on: onoff, release_on: onoff, course_end_on: onoff, clearance_on: onoff
   };
   function refresh() {
     Object.keys(BADGE).forEach(function (k) {
@@ -1314,6 +1546,10 @@ DG_JS = r"""
     var item = CFG.items[key], body = byId('dg_body'); body.innerHTML = '';
     body.appendChild(mk('h5', '', item[0]));
     body.appendChild(mk('p', '', item[1]));
+    if (item[3]) {
+      var lk = mk('a', '', item[3][0]); lk.href = item[3][1]; lk.target = '_blank'; lk.rel = 'noopener';
+      var lp = mk('p', 'dg-ev'); lp.appendChild(lk); body.appendChild(lp);
+    }
     item[2].forEach(function (id) {
       var box = mk('div', 'dg-ctl'); body.appendChild(box);
       if (!take(id, box)) { box.appendChild(mk('p', 'dg-ev', 'This setting is not available.')); return; }
@@ -1324,7 +1560,7 @@ DG_JS = r"""
         box.appendChild(mk('p', 'dg-ev', note[0]));
         if (note[1]) {
           var a = mk('a', '', 'Open its card in the report');
-          a.href = '../report/#p-' + id; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a);
+          a.href = '../report/#p-' + (note[1] === true ? id : note[1]); a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a);
         }
       }
     });
@@ -1332,6 +1568,16 @@ DG_JS = r"""
     var grp = document.querySelector('.dg-hit[data-el="' + key + '"]'); if (grp) grp.classList.add('on');
     refresh();
     window.dispatchEvent(new Event('resize'));   // sliders re-measure in their new place
+  }
+  function showView(v) {
+    // two pictures share one panel: switching closes the panel and returns its controls
+    closePanel();
+    ['farm', 'zone'].forEach(function (k) {
+      var pic = byId('dg_pic_' + k), b = byId('dg_v_' + k);
+      if (pic) pic.style.display = (k === v) ? '' : 'none';
+      if (b) { b.classList.toggle('on', k === v); b.setAttribute('aria-pressed', k === v ? 'true' : 'false'); }
+    });
+    var t = byId('dg_vtitle'); if (t) t.textContent = CFG.titles[v];
   }
   function layout() { return document.querySelector('.bslib-sidebar-layout'); }
   function listOpen() { var l = layout(); return !!l && !l.classList.contains('sidebar-collapsed'); }
@@ -1363,7 +1609,10 @@ DG_JS = r"""
       });
     });
     byId('dg_close').addEventListener('click', closePanel);
-    closePanel();
+    ['farm', 'zone'].forEach(function (k) {
+      var b = byId('dg_v_' + k); if (b) b.addEventListener('click', function () { showView(k); });
+    });
+    showView('farm');
     var sw = byId('dg_list');
     if (sw) sw.addEventListener('change', function () {
       if (sw.checked !== listOpen()) {
@@ -1392,14 +1641,22 @@ def _diagram_bar():
 
 def _diagram_block():
     import json
-    cfg = json.dumps({"items": DG_ITEMS, "notes": DG_NOTES})
+    titles = {"farm": "One farm: click a piece to change it",
+              "zone": "The zone: click a piece to change it"}
+    cfg = json.dumps({"items": DG_ITEMS, "notes": DG_NOTES, "titles": titles})
     return ui.TagList(
         ui.tags.style(DG_CSS),
         ui.div(
             ui.div(
-                ui.tags.div("One infested farm: click a piece of the model to change it",
-                            style="font-weight:600; margin:0 0 4px;"),
-                ui.HTML(DG_SVG),
+                ui.div(
+                    ui.tags.button("One farm", id="dg_v_farm", type="button", class_="dg-vbtn on",
+                                   **{"aria-pressed": "true"}),
+                    ui.tags.button("The zone", id="dg_v_zone", type="button", class_="dg-vbtn",
+                                   **{"aria-pressed": "false"}),
+                    ui.tags.span(titles["farm"], id="dg_vtitle", class_="dg-vtitle"),
+                    id="dg_views"),
+                ui.div(ui.HTML(DG_SVG), id="dg_pic_farm"),
+                ui.div(ui.HTML(DG_SVG_ZONE), id="dg_pic_zone", style="display:none"),
                 ui.tags.p("Parts with a blue value can be changed. " + DG_NOT_HERE,
                           class_="dg-hint"),
                 id="dg_pic"),
