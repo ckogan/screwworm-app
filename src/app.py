@@ -885,7 +885,7 @@ def _plain_sidebar():
         ui.accordion(
             ui.accordion_panel(
                 "Introductions",
-                _sl("intro_rate", "Introductions into the zone in a warm month (per day)"),
+                _sl("intro_rate", "New infested farms, warm month (per day)"),
                 ui.help_text("An introduction is a newly infected premises. This is the rate under the "
                              "reference conditions: a warm month, 0.3 of the sterile-fly release target met, "
                              "nearby detections as in summer 2026."),
@@ -925,53 +925,53 @@ def _plain_sidebar():
             ),
             ui.accordion_panel(
                 "Owner reporting",
-                _sl("owner_contact_interval", "Days between the owner's close looks at the animals"),
+                _sl("owner_contact_interval", "Days between close looks (days)"),
                 ui.help_text("On large ranches an owner may see the animals closely about once a week. "
                              "Little data: an assumed value."),
-                _sl("rho_r", "Reporting rate once a wound is noticed (per day)"),
+                _sl("rho_r", "Reporting rate after noticing (per day)"),
                 ui.output_ui("delay_caption"),
-                _sl("rho_a", "Chance an owner notices a visible wound"),
+                _sl("rho_a", "Chance owner notices a wound"),
             ),
             ui.accordion_panel(
                 "Inspection schedule",
                 _sl("period_days", "Period covered (days)"),
                 _sl("round_interval", "Days between rounds"),
                 ui.output_ui("rounds_caption"),
-                _sl("n_farms_per_round", "Premises inspected per round"),
+                _sl("n_farms_per_round", "Farms inspected per round"),
             ),
             ui.accordion_panel(
                 "Infestation on a premises",
-                _sl("k0_mean", "Undetected infested premises at the start (expected number)"),
-                _sl("age0_scale", "Average age of those undetected infestations at the start (days)"),
+                _sl("k0_mean", "Undetected infested farms at the start (expected number)"),
+                _sl("age0_scale", "Average age of those infestations (days)"),
                 _cb("recovery_within_on", "Infested animals recover"),
                 _sl("mean_recovery_time_within", "Average time until an infestation ends (days)"),
             ),
             ui.accordion_panel(
                 "More settings",
                 _sub("Inspection"),
-                _sl("Se_animal", "Chance an inspection finds an infested animal"),
-                _sl("n_animals_per_round", "Animals inspected per premises per round"),
+                _sl("Se_animal", "Chance inspection finds an infested animal"),
+                _sl("n_animals_per_round", "Animals inspected per farm per round"),
                 _sub("Zone"),
                 _cb("module_on", "Use the introduction module (season, pathways, mitigations)"),
                 _sl("release_coverage_ref", "Sterile-fly share met when the reference rate was estimated"),
                 _sl("release_kappa", "Strength of sterile-fly effect (fertile share = 1 / (1 + k x share))"),
-                _sl("spread_move_share", "Share of spread between premises carried by moved animals"),
-                _sl("M", "Premises in the zone"),
-                _cb("clearance_on", "Infested premises clear after a set time"),
+                _sl("spread_move_share", "Share of spread by moved animals"),
+                _sl("M", "Farms in the zone"),
+                _cb("clearance_on", "Infested farms clear after set time"),
                 _sl("clearance_mean", "Average time to clear (days)"),
-                _cb("spread_on", "Spread between premises"),
-                _sl("doubling_time", "Doubling time of spread between premises (days)"),
+                _cb("spread_on", "Spread between farms"),
+                _sl("doubling_time", "Doubling time of spread between farms (days)"),
                 ui.output_ui("doubling_caption"),
-                _cb("course_end_on", "A premises recovers when its infestation runs its course"),
-                _cb("release_on", "Premises are released on a set clock after a detection"),
-                _sl("release_mean", "Average time to release after a detection (days)"),
-                _sl("beta_lockdown_multiplier", "Spread remaining under the response after a detection (fraction)"),
+                _cb("course_end_on", "Farm leaves when its infestation ends"),
+                _cb("release_on", "Release farms after a detection"),
+                _sl("release_mean", "Average time to release (days)"),
+                _sl("beta_lockdown_multiplier", "Spread remaining after a detection (fraction)"),
                 _sl("design_prevalence", "Design prevalence (0 = no infested premises at all)"),
                 _sub("Inside one premises"),
                 _sl("mean_latent_time", "Egg laid to larvae visible (days)"),
-                _sl("doubling_time_within", "Doubling time of the infestation on a premises (days)"),
-                _sl("N_herd", "Animals on a premises"),
-                _sl("f_clinical_max", "Fraction of infested animals whose wound becomes visible"),
+                _sl("doubling_time_within", "Doubling time on a farm (days)"),
+                _sl("N_herd", "Animals on a farm"),
+                _sl("f_clinical_max", "Infested animals with a visible wound (share)"),
                 _sl("mean_clinical_onset_time", "Days until a wound is obvious"),
                 _sl("p_latent_seed", "Fraction of animals infested at introduction, larvae not yet visible"),
                 _sl("p_infectious_seed", "Fraction of animals carrying larvae at introduction"),
@@ -1369,7 +1369,6 @@ DG_SVG_ZONE = """
 <text x="492" y="634" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Between-farm spread</text>
 <path d="M770 628 L756 621.5 L756 634.5 Z" fill="#C94F16"/>
 <text x="780" y="634" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Spread reduced after lockdown</text>
-<text x="1148" y="628" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Projected at the start; placeholder cost weights</text>
 <text x="56" y="214" font-size="20" font-weight="700" fill="#C94F16">Adds infested farms</text>
 <g class="dg-hit" data-el="z_start" tabindex="0" role="button">
 <title>Click to change the farms infested at the start</title>
@@ -1417,7 +1416,6 @@ DG_SVG_ZONE = """
 <polygon clip-path="url(#dg_zplot)" points="1124,446 1124.0,383.0 1127.5,376.9 1131.0,371.1 1134.5,365.7 1138.0,360.6 1141.5,355.9 1145.0,351.4 1148.5,347.2 1152.0,343.3 1155.5,339.6 1159.0,336.1 1162.5,332.9 1166.0,329.9 1169.5,327.0 1173.0,324.4 1176.5,321.8 1180.0,319.5 1183.5,317.3 1187.0,315.2 1190.5,313.3 1194.0,311.5 1197.5,309.8 1201.0,308.2 1204.5,306.7 1208.0,305.3 1211.5,303.9 1215.0,302.7 1218.5,301.5 1222.0,300.4 1225.5,299.4 1229.0,298.5 1232.5,297.6 1236.0,296.7 1239.5,295.9 1243.0,295.2 1246.5,294.5 1250.0,293.8 1253.5,293.2 1257.0,292.7 1260.5,292.1 1264.0,291.6 1267.5,291.1 1271.0,290.7 1274.5,290.3 1278.0,289.9 1281.5,289.5 1285.0,289.2 1288.5,288.9 1292.0,288.6 1295.5,288.3 1299.0,288.0 1302.5,287.8 1306.0,287.5 1309.5,287.3 1313.0,287.1 1316.5,286.9 1320.0,286.7 1323.5,286.6 1327.0,286.4 1330.5,286.3 1334.0,286.1 1337.5,286.0 1341.0,285.9 1344.5,285.7 1348.0,285.6 1351.5,285.5 1355.0,285.4 1358.5,285.4 1362.0,285.3 1365.5,285.2 1369.0,285.1 1372.5,285.0 1376.0,285.0 1379.5,284.9 1383.0,284.9 1386.5,284.8 1390.0,284.8 1393.5,284.7 1397.0,284.7 1400.5,284.6 1404.0,284.6 1407.5,284.6 1411.0,284.5 1414.5,284.5 1418.0,284.5 1421.5,284.4 1425.0,284.4 1428.5,284.4 1432.0,284.4 1435.5,284.3 1439.0,284.3 1442.5,284.3 1446.0,284.3 1449.5,284.3 1453.0,284.2 1456.5,284.2 1460.0,284.2 1463.5,284.2 1467.0,284.2 1470.5,284.2 1474.0,284.2 1477.5,284.2 1481.0,284.1 1484.5,284.1 1488.0,284.1 1491.5,284.1 1495.0,284.1 1498.5,284.1 1502.0,284.1 1505.5,284.1 1509.0,284.1 1512.5,284.1 1516.0,284.1 1519.5,284.1 1523.0,284.1 1526.5,284.1 1530.0,284.1 1533.5,284.1 1537.0,284.1 1540.5,284.0 1544.0,284.0 1544,446" fill="#F2F4F6"/>
 <polyline clip-path="url(#dg_zplot)" points="1124.0,383.0 1127.5,376.9 1131.0,371.1 1134.5,365.7 1138.0,360.6 1141.5,355.9 1145.0,351.4 1148.5,347.2 1152.0,343.3 1155.5,339.6 1159.0,336.1 1162.5,332.9 1166.0,329.9 1169.5,327.0 1173.0,324.4 1176.5,321.8 1180.0,319.5 1183.5,317.3 1187.0,315.2 1190.5,313.3 1194.0,311.5 1197.5,309.8 1201.0,308.2 1204.5,306.7 1208.0,305.3 1211.5,303.9 1215.0,302.7 1218.5,301.5 1222.0,300.4 1225.5,299.4 1229.0,298.5 1232.5,297.6 1236.0,296.7 1239.5,295.9 1243.0,295.2 1246.5,294.5 1250.0,293.8 1253.5,293.2 1257.0,292.7 1260.5,292.1 1264.0,291.6 1267.5,291.1 1271.0,290.7 1274.5,290.3 1278.0,289.9 1281.5,289.5 1285.0,289.2 1288.5,288.9 1292.0,288.6 1295.5,288.3 1299.0,288.0 1302.5,287.8 1306.0,287.5 1309.5,287.3 1313.0,287.1 1316.5,286.9 1320.0,286.7 1323.5,286.6 1327.0,286.4 1330.5,286.3 1334.0,286.1 1337.5,286.0 1341.0,285.9 1344.5,285.7 1348.0,285.6 1351.5,285.5 1355.0,285.4 1358.5,285.4 1362.0,285.3 1365.5,285.2 1369.0,285.1 1372.5,285.0 1376.0,285.0 1379.5,284.9 1383.0,284.9 1386.5,284.8 1390.0,284.8 1393.5,284.7 1397.0,284.7 1400.5,284.6 1404.0,284.6 1407.5,284.6 1411.0,284.5 1414.5,284.5 1418.0,284.5 1421.5,284.4 1425.0,284.4 1428.5,284.4 1432.0,284.4 1435.5,284.3 1439.0,284.3 1442.5,284.3 1446.0,284.3 1449.5,284.3 1453.0,284.2 1456.5,284.2 1460.0,284.2 1463.5,284.2 1467.0,284.2 1470.5,284.2 1474.0,284.2 1477.5,284.2 1481.0,284.1 1484.5,284.1 1488.0,284.1 1491.5,284.1 1495.0,284.1 1498.5,284.1 1502.0,284.1 1505.5,284.1 1509.0,284.1 1512.5,284.1 1516.0,284.1 1519.5,284.1 1523.0,284.1 1526.5,284.1 1530.0,284.1 1533.5,284.1 1537.0,284.1 1540.5,284.0 1544.0,284.0" fill="none" stroke="#1B2530" stroke-width="4"/>
 <rect x="1124" y="266" width="420" height="180" rx="12" fill="none" stroke="#C4CBD3" stroke-width="1.5"/>
-<text x="1524" y="318.0" font-size="20" font-weight="400" fill="#47525E" text-anchor="end">Levels off: arrivals continue</text>
 <text x="1124" y="476" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Time since last detection</text>
 <text x="1114" y="272" font-size="17" font-weight="400" fill="#47525E" text-anchor="end">100%</text>
 <text x="1114" y="446" font-size="17" font-weight="400" fill="#47525E" text-anchor="end">0</text>
@@ -1429,7 +1427,6 @@ DG_SVG_ZONE = """
 <text x="1148" y="542" font-size="20" font-weight="700" fill="#1B2530" text-anchor="start">Expected new infested farms</text>
 <text x="1148" y="572" font-size="20" font-weight="700" fill="#1B2530" text-anchor="start">Expected cost</text>
 <text x="1148" y="602" font-size="17" font-weight="700" fill="#1F5F99" text-anchor="start">All outcomes: lockdown lowers these</text>
-<text x="1148" y="628" font-size="17" font-weight="400" fill="#47525E" text-anchor="start">Projected at the start; placeholder cost weights</text>
 </svg>
 """
 
@@ -1612,7 +1609,7 @@ DG_JS = r"""
     ['farm', 'zone'].forEach(function (k) {
       var b = byId('dg_v_' + k); if (b) b.addEventListener('click', function () { showView(k); });
     });
-    showView('farm');
+    showView('zone');
     var sw = byId('dg_list');
     if (sw) sw.addEventListener('change', function () {
       if (sw.checked !== listOpen()) {
@@ -1649,14 +1646,14 @@ def _diagram_block():
         ui.div(
             ui.div(
                 ui.div(
-                    ui.tags.button("One farm", id="dg_v_farm", type="button", class_="dg-vbtn on",
-                                   **{"aria-pressed": "true"}),
-                    ui.tags.button("The zone", id="dg_v_zone", type="button", class_="dg-vbtn",
+                    ui.tags.button("One farm", id="dg_v_farm", type="button", class_="dg-vbtn",
                                    **{"aria-pressed": "false"}),
-                    ui.tags.span(titles["farm"], id="dg_vtitle", class_="dg-vtitle"),
+                    ui.tags.button("The zone", id="dg_v_zone", type="button", class_="dg-vbtn on",
+                                   **{"aria-pressed": "true"}),
+                    ui.tags.span(titles["zone"], id="dg_vtitle", class_="dg-vtitle"),
                     id="dg_views"),
-                ui.div(ui.HTML(DG_SVG), id="dg_pic_farm"),
-                ui.div(ui.HTML(DG_SVG_ZONE), id="dg_pic_zone", style="display:none"),
+                ui.div(ui.HTML(DG_SVG), id="dg_pic_farm", style="display:none"),
+                ui.div(ui.HTML(DG_SVG_ZONE), id="dg_pic_zone"),
                 ui.tags.p("Parts with a blue value can be changed. " + DG_NOT_HERE,
                           class_="dg-hint"),
                 id="dg_pic"),
