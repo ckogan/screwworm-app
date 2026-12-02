@@ -1735,8 +1735,9 @@ def server(input, output, session):
                 ax.plot([t], [0.0], marker="|", ms=8, color="0.45", clip_on=False, zorder=3)
             else:
                 ax.axvline(t, color="0.5", lw=0.8, ls=":", alpha=0.8, zorder=1)
-            ax.annotate(name, xy=(t, 0.03), xytext=(-2, 0), textcoords="offset points", rotation=90,
-                        ha="right", va="bottom", fontsize=6 if narrow else 7.5, color="0.4")
+            if not (PLAIN and narrow):   # phones: tick only, the label would overlap the baseline label
+                ax.annotate(name, xy=(t, 0.03), xytext=(-2, 0), textcoords="offset points", rotation=90,
+                            ha="right", va="bottom", fontsize=7.5, color="0.4")
         if marks and not PLAIN:
             ax.plot([], [], color="0.5", lw=0.8, ls=":",
                     label="Official rule dates (policy dates, not model results)")
